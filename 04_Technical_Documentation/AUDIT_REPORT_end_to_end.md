@@ -112,9 +112,11 @@ The audit recomputed every item from the original workbook with openpyxl, readin
 ### 3.7 Change impact (labelled synthetic revision)
 Schedule B revision R2 was uploaded as a new version: the old file shows as "superseded", and the analysis was re-run.
 The comparison found **exactly the 3 edited values**, each with old and new pages:
-- VUP 131+300 span 1x20 → 1x25 (Confirmed inconsistency);
-- width 22.5 → 24.5 (Confirmed inconsistency);
-- VUP 137+585 chainage → 137+640 (Potential downstream impact: DPR, GAD and cost estimate not revised).
+- the span of one VUP (Confirmed inconsistency);
+- the width of the same structure (Confirmed inconsistency);
+- the chainage of another VUP (Potential downstream impact: DPR, GAD and cost estimate not revised).
+
+The values themselves come from the NHAI sample and are given only in the submission to NHAI.
 
 The 4 unchanged documents were recognised as unchanged. Comparing analyses of two different projects is refused (400).
 
@@ -249,4 +251,4 @@ These are the scripts and their saved outputs. They are not part of the applicat
 - `audit_final.py`
 - the audit data folder `testdata\`
 
-All are in `C:\Users\Subham\AppData\Local\Temp\claude\s\599580721790\scratchpad\`.
+All are in a temporary working folder on the build PC (not published).

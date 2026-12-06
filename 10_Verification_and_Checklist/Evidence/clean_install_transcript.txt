@@ -1,0 +1,54 @@
+PS> gh api repos/kumarshubham20/DPR-Drishti/zipball/main > DPR-Drishti-main.zip; ls -l DPR-Drishti-main.zip | awk "{print \$5, \$9}"
+661182 DPR-Drishti-main.zip
+[exit 0]
+
+PS> python -c "import zipfile;z=zipfile.ZipFile(\"DPR-Drishti-main.zip\");z.extractall(\"src\");print(len(z.namelist()),\"entries extracted\")"
+117 entries extracted
+[exit 0]
+
+APP=src/kumarshubham20-DPR-Drishti-73d1f02/05_Source_Code/dpr_drishti
+PS> python --version
+Python 3.11.9
+[exit 0]
+
+PS> python -m venv .venv
+[exit 0]
+
+PS> .venv/Scripts/python -m pip install -q -r requirements-lock.txt; .venv/Scripts/python -m pip list 2>/dev/null | grep -iE "fastapi|uvicorn|pymupdf|openpyxl|starlette|pydantic|multipart"
+
+fastapi           0.142.4
+openpyxl          3.1.5
+pydantic          2.13.5
+pydantic_core     2.46.5
+pymupdf           2.2
+pymupdf_layout    2.2
+pymupdf4llm       2.2
+python-multipart  0.0.32
+starlette         1.7.0
+uvicorn           0.54.0
+[exit 0]
+
+PS> .venv/Scripts/python -m pip install -q pytest httpx
+
+[exit 0]
+
+PS> .venv/Scripts/python -m pytest -q 2>&1 | tail -3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+110 passed, 15 skipped, 3 warnings in 14.11s
+[exit 0]
+
+PS> curl -s http://127.0.0.1:8050/api/health
+{"ok":true,"version":"3.2","time":1796563277.701824}[exit 0]
+
+PS> curl -s http://127.0.0.1:8050/api/auth/state
+{"setup_needed":true,"user":null}[exit 0]
+
+POST /api/auth/setup -> 200
+POST /api/auth/login -> 200
+POST /api/projects -> 200
+POST documents -> 200 [('Cost Estimate BOQ - NH-000X Demo.xlsx', 'Cost Estimate'), ('DPR Main Report - NH-000X Demo.pdf', 'DPR Report'), ('Schedule B - NH-000X Demo.pdf', 'Technical Schedule'), ('Schedule D - NH-000X Demo.pdf', 'Technical Schedule'), ('TCS Drawings - NH-000X Demo.pdf', 'Engineering Drawing'), ('TCS Schedule - NH-000X Demo.pdf', 'Technical Schedule')]
+analysis 1820425f6486 done {'total': 18, 'by_severity': {'Critical': 2, 'Major': 13, 'Minor': 1, 'Advisory': 2}, 'pages_read': 10, 'seconds': 0.0}
+GET report.html -> 200 | GET report.xlsx -> 200
+[server stopped]
+DONE

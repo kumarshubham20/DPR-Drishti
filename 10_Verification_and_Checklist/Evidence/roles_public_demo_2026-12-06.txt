@@ -1,0 +1,25 @@
+DPR Drishti 3.2 - role and permission check on a COPY of the public demo data (port 8046), 6 December 2026
+Script: roles_public.py · passwords read from the private file, never printed · copy deleted afterwards
+
+PASS unauthenticated /api/projects refused (401)
+PASS wrong password refused
+PASS login without X-DD header refused
+PASS judge.admin signs in (200) with role admin
+PASS judge.engineer signs in (200) with role engineer
+PASS judge.reviewer signs in (200) with role reviewer
+PASS admin can list users
+PASS engineer cannot list users (403)
+PASS reviewer cannot list users (403)
+PASS reviewer cannot create a project (403)
+PASS engineer can create a project (200/201)
+PASS admin sees the demo project DEMO-NH000X
+PASS admin opens analysis R1 (200)
+PASS admin downloads the HTML report (200)
+PASS engineer sees the demo project DEMO-NH000X
+PASS engineer opens analysis R1 (200)
+PASS engineer downloads the HTML report (200)
+PASS reviewer sees the demo project DEMO-NH000X
+PASS reviewer opens analysis R1 (200)
+PASS reviewer downloads the HTML report (200)
+PASS logout ends the session
+21 of 21 passed

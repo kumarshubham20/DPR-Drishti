@@ -35,4 +35,8 @@ Thumbs.db
 
 # NHAI-derived material withheld from this public repository (see PUBLICATION_NOTE.md)
 03_Sample_Discrepancy_Outputs/Real_NHAI_sample_NH-753B/
-09_Website/assets/
+03_Sample_Discrepancy_Outputs/NHAI_sample*/
+*NH753B*
+*NH-753B*
+PRIVATE_JUDGE_ACCESS*
+*.mp4

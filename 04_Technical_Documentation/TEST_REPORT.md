@@ -68,8 +68,8 @@ The high average engine confidence on page 133 (95 %) shows why confidence alone
 
 ## 4. Independent check of the reconciliation (real data)
 
-See `03_Sample_Discrepancy_Outputs/Real_NHAI_sample_NH-753B/RECONCILIATION_INDEPENDENT_VERIFICATION.md`. A separate script read DPR page 51 and the workbook's RECAP (HAM) cells and formulas. It confirmed:
-- the same 3 differences: −18,48,658.86, −5,923.04 and +11,26,670.00 (+14.29 %, Bus Bay);
+The verification file is part of the submission to NHAI only. A separate script read the DPR cost table and the workbook's RECAP (HAM) cells and formulas. It confirmed:
+- the same 3 sub-estimate differences (the amounts are given only in the submission to NHAI);
 - that these explain the full gap between the two totals.
 
 ## 5. Not verified

@@ -1,0 +1,18 @@
+DPR Drishti 3.2 - performance on the PUBLIC illustrative demo (copy of _public_demo/data, port 8045)
+Date: 6 December 2026 · Windows 11 Pro laptop · Python 3.11.9 (_venv_ocr) · script: perf_public.py
+Data: fictitious NH-000X package (6 files, 10 PDF pages + 1 workbook) - ILLUSTRATIVE DEMONSTRATION DATA
+
+endpoint | status | median ms of 5
+/api/dashboard | 200 | 4
+/api/projects | 200 | 3
+/api/projects/1 | 200 | 3
+/api/runs/6cf7c40cdf96 | 200 | 5
+/api/runs/6cf7c40cdf96/report.html | 200 | 14
+/api/runs/6cf7c40cdf96/report.xlsx | 200 | 33
+20 concurrent reads of the analysis result (10 threads, new connection each): 0.97 s, all 200
+New analysis of the illustrative package: status done, wall time 0.2 s (including polling)
+
+Note: the memory value printed by the script (12 MB) is the venv launcher process, not the
+server, and is NOT used. Idle server memory (about 100 MB) was measured separately with
+Get-Process on the python3.11 process (Server Operations Manual, section 3).
+The temporary data copy was deleted after the run.

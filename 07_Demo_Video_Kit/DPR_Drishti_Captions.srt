@@ -1,0 +1,1048 @@
+1
+00:00:00,395 --> 00:00:01,523
+Before we begin:
+
+2
+00:00:01,543 --> 00:00:07,871
+the narration in this video is spoken by a computer-generated voice, not by a human presenter.
+
+3
+00:00:07,891 --> 00:00:15,939
+Every screen you will see is the real DPR Drishti application, version 3.2, running on a Windows laptop.
+
+4
+00:00:15,959 --> 00:00:21,394
+The project shown is fictitious and is labelled Illustrative Demonstration Data.
+
+5
+00:00:21,414 --> 00:00:23,868
+No NHAI sample document is shown.
+
+6
+00:00:25,505 --> 00:00:32,822
+Welcome to DPR Drishti, a working prototype submitted to the NHAI Innovation Hackathon 8.0.
+
+7
+00:00:32,842 --> 00:00:39,163
+DPR Drishti helps officers review the Detailed Project Report of a National Highway project.
+
+8
+00:00:39,183 --> 00:00:47,876
+It reads the whole package, checks the documents against each other and against the rule book, and writes each problem as an observation that points to
+
+9
+00:00:47,876 --> 00:00:50,538
+the page or cell it came from.
+
+10
+00:00:50,558 --> 00:00:53,615
+The officer then decides on every observation.
+
+11
+00:00:55,695 --> 00:00:59,250
+The NHAI notice describes the problem clearly.
+
+12
+00:00:59,270 --> 00:01:01,750
+A DPR runs to thousands of pages:
+
+13
+00:01:01,770 --> 00:01:08,614
+reports, drawings, technical schedules, bills of quantities, cost estimates and survey reports.
+
+14
+00:01:08,634 --> 00:01:16,657
+Review is largely manual, so it tends to be sample based, and its quality depends on the experience and the workload of the officer.
+
+15
+00:01:18,333 --> 00:01:27,461
+In practice, Schedule B, the main report, the cross-section schedule, the drawings and the cost estimate all state the same facts separately, and they
+
+16
+00:01:27,481 --> 00:01:30,309
+drift apart from revision to revision.
+
+17
+00:01:30,329 --> 00:01:34,559
+Limits from the codes have to be checked parameter by parameter.
+
+18
+00:01:34,579 --> 00:01:37,252
+And every observation must be traceable:
+
+19
+00:01:37,272 --> 00:01:41,249
+which page, which value, which requirement, and who decided.
+
+20
+00:01:43,315 --> 00:01:47,132
+DPR Drishti answers this with one workflow.
+
+21
+00:01:47,152 --> 00:01:49,961
+The engineer uploads the package.
+
+22
+00:01:49,981 --> 00:01:57,564
+The system extracts text, tables and Excel values, runs the checks, and writes observations with evidence.
+
+23
+00:01:57,584 --> 00:02:06,879
+The officer decides, the reports are printed, and when the consultant resubmits, the change impact shows what was fixed and what is still open.
+
+24
+00:02:08,545 --> 00:02:10,991
+The notice lists five technical areas:
+
+25
+00:02:11,011 --> 00:02:20,816
+information extraction, technical validation, technical schedule validation, completeness and consistency, and the generation of review observations.
+
+26
+00:02:20,836 --> 00:02:25,169
+This table shows where each area lives in the application.
+
+27
+00:02:25,189 --> 00:02:29,461
+All five are implemented, with limits that I will state as we go.
+
+28
+00:02:31,559 --> 00:02:34,433
+This is the application in the browser.
+
+29
+00:02:34,453 --> 00:02:40,637
+It runs on this computer, at the address one two seven dot zero dot zero dot one.
+
+30
+00:02:40,657 --> 00:02:43,478
+The left side explains what the tool does;
+
+31
+00:02:43,498 --> 00:02:45,294
+the sign-in form is on the right.
+
+32
+00:02:46,973 --> 00:02:56,053
+After signing in, the dashboard shows the active project, the number of documents and analyses, the critical findings, and how many findings are waiting
+
+33
+00:02:56,053 --> 00:02:57,642
+for a decision.
+
+34
+00:02:57,662 --> 00:03:01,719
+The green banner follows the review of the selected project step by step.
+
+35
+00:03:03,371 --> 00:03:05,738
+The menu on the left groups the modules:
+
+36
+00:03:05,758 --> 00:03:12,245
+overview, review, engineering intelligence, outputs, and administration for administrators.
+
+37
+00:03:12,265 --> 00:03:19,946
+The project selector at the top switches between projects, and the search box finds projects, documents, findings and references.
+
+38
+00:03:21,993 --> 00:03:25,769
+Three demonstration accounts exist, one for each role:
+
+39
+00:03:25,789 --> 00:03:30,605
+judge dot admin, judge dot engineer and judge dot reviewer.
+
+40
+00:03:30,625 --> 00:03:34,685
+Here the engineer types the user name and the password.
+
+41
+00:03:34,705 --> 00:03:36,833
+The password is masked.
+
+42
+00:03:36,853 --> 00:03:44,537
+These passwords are temporary, generated only for this demonstration, and they are given to the judges privately.
+
+43
+00:03:44,557 --> 00:03:47,875
+They are never shown in this video and never published.
+
+44
+00:03:49,527 --> 00:03:52,946
+The roles decide what each person may do.
+
+45
+00:03:52,966 --> 00:03:57,332
+The administrator manages users, settings and backups.
+
+46
+00:03:57,352 --> 00:04:02,571
+The engineer creates projects, uploads documents and runs analyses.
+
+47
+00:04:02,591 --> 00:04:06,287
+The reviewer decides findings and exports reports.
+
+48
+00:04:06,307 --> 00:04:11,355
+People who are not administrators see only the projects they belong to.
+
+49
+00:04:11,375 --> 00:04:14,455
+In a role test, all twenty-one permission checks passed.
+
+50
+00:04:16,525 --> 00:04:20,444
+Projects keep their documents and analyses separate.
+
+51
+00:04:20,464 --> 00:04:22,455
+Here is the demonstration project:
+
+52
+00:04:22,475 --> 00:04:31,319
+a fictitious four-laning of N H zero zero zero X, from chainage ten to thirty-two point five, twenty-two and a half kilometres.
+
+53
+00:04:31,339 --> 00:04:35,805
+New project creates another one, with its own documents and its own team.
+
+54
+00:04:37,411 --> 00:04:43,864
+The project page shows the details, the team, and the latest analysis with its findings by severity.
+
+55
+00:04:43,884 --> 00:04:50,180
+From here the engineer opens the documents, runs an analysis, or opens the latest results.
+
+56
+00:04:52,241 --> 00:04:55,524
+Documents are uploaded on the documents tab.
+
+57
+00:04:55,544 --> 00:05:01,387
+You can drop files, choose files or a zip archive, or choose a whole folder.
+
+58
+00:05:01,407 --> 00:05:07,524
+Supported are PDF files, Excel workbooks, and zip archives that contain them.
+
+59
+00:05:07,544 --> 00:05:11,365
+If a resubmitted file replaces an older one, you tick:
+
+60
+00:05:11,385 --> 00:05:12,998
+these are revised versions.
+
+61
+00:05:14,639 --> 00:05:20,138
+Each file is checked for type, size and content, and then classified.
+
+62
+00:05:20,158 --> 00:05:29,876
+The list shows the category, such as cost estimate, DPR report, engineering drawing or technical schedule, the processing status, what was extracted,
+
+63
+00:05:29,896 --> 00:05:32,024
+and the number of pages.
+
+64
+00:05:32,044 --> 00:05:37,285
+Schedule B appears twice, because a revised version was uploaded later.
+
+65
+00:05:37,305 --> 00:05:44,964
+Word, PowerPoint, RAR and image files are listed as not checked, and a damaged file is reported without stopping the rest.
+
+66
+00:05:47,013 --> 00:05:49,955
+Here is what the engine extracted.
+
+67
+00:05:49,975 --> 00:05:59,296
+From the PDF text layer, words are grouped back into table rows, so each row of the cross-section schedule is read with its start and end chainage,
+
+68
+00:05:59,316 --> 00:06:03,818
+length, type and description, and the page it came from.
+
+69
+00:06:03,838 --> 00:06:07,963
+Excel workbooks are read cell by cell, using the saved values.
+
+70
+00:06:09,627 --> 00:06:12,187
+Drawings are read from their text layer:
+
+71
+00:06:12,207 --> 00:06:16,001
+title block, sheet, and labelled dimensions.
+
+72
+00:06:16,021 --> 00:06:22,455
+Sheets without a text layer are counted as not readable and are sent to manual entry.
+
+73
+00:06:22,475 --> 00:06:26,682
+Pages with almost no text are listed as image-only.
+
+74
+00:06:26,702 --> 00:06:35,671
+If the optional OCR engine is installed, those pages are read, but OCR text is shown only for an officer to verify.
+
+75
+00:06:35,691 --> 00:06:38,043
+It is never used by the automated checks.
+
+76
+00:06:40,081 --> 00:06:45,205
+Technical validation compares each extracted design value with a limit.
+
+77
+00:06:45,225 --> 00:06:52,364
+For every element you see the parameter, the value found, the requirement, the result, and the source page.
+
+78
+00:06:52,384 --> 00:06:59,659
+The results are Pass, Potential Non-Compliance, Unable to Verify, or Manual Engineering Review Required.
+
+79
+00:06:59,679 --> 00:07:06,168
+In this package, eighteen items pass, two are potential non-compliance, and one could not be verified.
+
+80
+00:07:07,831 --> 00:07:10,636
+Look at the source of each limit.
+
+81
+00:07:10,656 --> 00:07:20,861
+The rule book cites I R C S P 84, but it is labelled citation not verified, because nobody has yet checked that clause against the standard inside the
+
+82
+00:07:20,861 --> 00:07:22,080
+system.
+
+83
+00:07:22,100 --> 00:07:28,634
+DPR Drishti never presents a clause as verified unless an approved reference in the library supports it.
+
+84
+00:07:30,701 --> 00:07:37,904
+Technical schedule validation compares the cross-section schedule with Schedule B, stretch by stretch, by chainage.
+
+85
+00:07:37,924 --> 00:07:46,549
+Here, the stretch from eighteen plus eight fifty to twenty-seven plus four hundred is missing in Schedule B, and from twenty-seven plus four hundred the
+
+86
+00:07:46,549 --> 00:07:49,416
+two documents name different cross-section types:
+
+87
+00:07:49,436 --> 00:07:52,518
+T C S 2 against T C S 4.
+
+88
+00:07:52,538 --> 00:07:55,504
+Both sources are shown with their page numbers.
+
+89
+00:07:57,155 --> 00:08:05,733
+The same view checks that every cross-section type in the schedule has a drawing, and compares structure counts stated in different tables.
+
+90
+00:08:05,753 --> 00:08:12,367
+Here the DPR main report states five box culverts, while the detailed list in Schedule B contains four.
+
+91
+00:08:14,481 --> 00:08:18,036
+The analysis summary brings all checks together.
+
+92
+00:08:18,056 --> 00:08:23,491
+Ten pages from six documents were read, and eighteen things were found to look at:
+
+93
+00:08:23,511 --> 00:08:29,014
+two must fix, thirteen should fix, one to check, and two for information.
+
+94
+00:08:29,034 --> 00:08:30,877
+The cards group them by topic:
+
+95
+00:08:30,897 --> 00:08:37,886
+cost and quantities, schedules and cross-sections, rules, numbers that do not match, and missing items.
+
+96
+00:08:39,519 --> 00:08:42,722
+Missing documents are part of consistency.
+
+97
+00:08:42,742 --> 00:08:53,495
+The package has no Schedule A, no Schedule C, no pavement design report and no traffic report, and the main report lacks fourteen expected chapters.
+
+98
+00:08:53,515 --> 00:08:56,086
+Each becomes an observation.
+
+99
+00:08:56,106 --> 00:09:03,324
+On this package, eight of the nine problem groups that we planted on purpose were reported. One was missed:
+
+100
+00:09:03,344 --> 00:09:10,336
+the DPR states a design speed of one hundred kilometres per hour and Schedule D states eighty.
+
+101
+00:09:10,356 --> 00:09:12,049
+We state that miss openly.
+
+102
+00:09:14,125 --> 00:09:22,828
+The BOQ and cost audit recomputes every quantity times rate, the block totals and the recapitulation, and finds error cells.
+
+103
+00:09:22,848 --> 00:09:28,246
+Rates themselves are never judged, because no verified schedule of rates is loaded.
+
+104
+00:09:29,923 --> 00:09:34,160
+Here is the arithmetic and the reconciliation in the report.
+
+105
+00:09:34,180 --> 00:09:43,819
+The Abs-Road sheet states a total of one crore eighty-five lakh forty thousand, but its items add up to one crore ninety-four lakh forty thousand.
+
+106
+00:09:43,839 --> 00:09:48,513
+The DPR cost summary is also reconciled with the workbook.
+
+107
+00:09:48,533 --> 00:09:51,547
+Sub-estimates one and three agree.
+
+108
+00:09:51,567 --> 00:09:58,785
+Sub-estimate two is ninety-six lakh thirty thousand rupees in the report, and one crore forty-six lakh in the workbook:
+
+109
+00:09:58,805 --> 00:10:04,319
+a difference of forty-nine lakh seventy thousand, or fifty-one point six percent.
+
+110
+00:10:04,339 --> 00:10:07,521
+Each value carries its page or its sheet and row.
+
+111
+00:10:09,593 --> 00:10:16,751
+When the consultant resubmits, the revised Schedule B is uploaded as a new version and analysed again.
+
+112
+00:10:16,771 --> 00:10:20,410
+The revision check compares the two analyses of the same project:
+
+113
+00:10:20,430 --> 00:10:25,376
+two findings are fixed, sixteen are still open, and one is new.
+
+114
+00:10:25,396 --> 00:10:29,112
+The vertical clearance at eighteen plus four hundred is now fixed.
+
+115
+00:10:30,767 --> 00:10:39,891
+Change impact analysis shows the documents that were revised, renamed, added or are no longer present, matched by content fingerprint.
+
+116
+00:10:39,911 --> 00:10:49,070
+It lists the values that changed, for example the clearance at eighteen plus four hundred from four point five to five point five metres, and the checks
+
+117
+00:10:49,070 --> 00:10:53,740
+that depend on each change, so the officer knows what to review again.
+
+118
+00:10:55,773 --> 00:11:05,626
+The GIS page places findings on a map, but only where coordinates come from the documents themselves, or from a GIS file imported by an engineer with a
+
+119
+00:11:05,626 --> 00:11:07,374
+declared source.
+
+120
+00:11:07,394 --> 00:11:17,306
+The fictitious package contains no coordinates, so the highway alignment is shown as unavailable, and eleven structures are listed by chainage only.
+
+121
+00:11:17,326 --> 00:11:22,360
+Nothing is placed on the map from chainage alone, and no position is invented.
+
+122
+00:11:24,427 --> 00:11:28,880
+Now open an observation. O B S zero zero one:
+
+123
+00:11:28,900 --> 00:11:34,732
+vertical underpass at eighteen plus four hundred, vertical clearance below minimum.
+
+124
+00:11:34,752 --> 00:11:38,096
+The label must fix means severity critical.
+
+125
+00:11:38,116 --> 00:11:43,437
+The tags show the chainage and the area, I R C rules. What is wrong:
+
+126
+00:11:43,457 --> 00:11:49,355
+the minimum vertical clearance found is four point five metres, against a required five point five.
+
+127
+00:11:50,977 --> 00:11:51,935
+Where to see it:
+
+128
+00:11:51,955 --> 00:12:00,135
+Schedule B, page one, the table of vehicular underpasses, serial number two, with the exact text that was read.
+
+129
+00:12:00,155 --> 00:12:09,109
+Below are the rule relied upon, with its verification status, the suggested compliance action, and why this finding was raised, with the confidence of
+
+130
+00:12:09,109 --> 00:12:12,237
+the source, the extraction and the rule.
+
+131
+00:12:12,257 --> 00:12:13,780
+The status is not reviewed.
+
+132
+00:12:15,463 --> 00:12:21,443
+One click on open page with highlight opens the PDF page itself, with the value marked:
+
+133
+00:12:21,463 --> 00:12:27,280
+eighteen plus four hundred, width twenty-five point five, clearance four point five.
+
+134
+00:12:27,300 --> 00:12:29,766
+The officer checks the evidence in seconds.
+
+135
+00:12:31,805 --> 00:12:36,122
+Guided review takes the officer through the findings one by one.
+
+136
+00:12:36,142 --> 00:12:44,645
+For each one there are four decisions: yes, it's a problem; problem, but edit it; not a problem; and uncertain.
+
+137
+00:12:44,665 --> 00:12:48,463
+Not a problem and uncertain require a remark.
+
+138
+00:12:48,483 --> 00:12:50,574
+Keyboard shortcuts make this fast.
+
+139
+00:12:52,259 --> 00:12:55,849
+Here the reviewer is signed in, in the dark theme.
+
+140
+00:12:55,869 --> 00:12:59,496
+A finding can be assigned to a colleague on the project.
+
+141
+00:12:59,516 --> 00:13:06,326
+When the consultant fixes a confirmed finding, it is marked resolved, and a decision can be undone.
+
+142
+00:13:06,346 --> 00:13:10,664
+Every decision is stored with the officer's name, the time and the remark.
+
+143
+00:13:12,353 --> 00:13:21,274
+The activity log, for administrators, records every sign-in, upload, analysis, comparison and report, with user and time.
+
+144
+00:13:23,319 --> 00:13:25,959
+The reports page offers printable reports:
+
+145
+00:13:25,979 --> 00:13:35,595
+the consolidated review report, a project summary, document consistency, technical validation, BOQ and cost, the discrepancy register, and engineering
+
+146
+00:13:35,615 --> 00:13:37,079
+intelligence.
+
+147
+00:13:37,099 --> 00:13:38,943
+There are also spreadsheets:
+
+148
+00:13:38,963 --> 00:13:46,167
+the observation register, the confirmed observations, the revision register, and a draft letter to the DPR consultant.
+
+149
+00:13:47,805 --> 00:13:50,451
+This is the consolidated report.
+
+150
+00:13:50,471 --> 00:14:00,395
+It opens with the project details and an executive summary, and states clearly that all observations are machine-generated and pending officer review.
+
+151
+00:14:00,415 --> 00:14:09,858
+It then lists the documents examined, the methodology, findings by severity, the officer review status, every observation with its evidence, the clauses
+
+152
+00:14:09,858 --> 00:14:15,346
+relied upon, the compliance actions, the limitations, and a sign-off block for the officer.
+
+153
+00:14:17,443 --> 00:14:19,714
+How does it work inside?
+
+154
+00:14:19,734 --> 00:14:24,010
+Everything runs as one Python service on one computer.
+
+155
+00:14:24,030 --> 00:14:28,875
+The browser shows a single-page interface written in plain JavaScript.
+
+156
+00:14:28,895 --> 00:14:38,988
+It talks over HTTP to a FastAPI web server with eighty-five routes, protected by password hashing, a secure session cookie, and a check header on every
+
+157
+00:14:39,008 --> 00:14:39,417
+change.
+
+158
+00:14:41,113 --> 00:14:44,362
+A background worker runs each analysis.
+
+159
+00:14:44,382 --> 00:14:55,203
+The engine reads PDFs with PyMuPDF and Excel files with openpyxl, classifies the documents, parses the tables and runs twenty-five catalogued checks.
+
+160
+00:14:55,223 --> 00:15:05,430
+The services perform validation, cross-document comparison, BOQ audit and reconciliation, drawings, change impact, GIS and the trust figures.
+
+161
+00:15:05,450 --> 00:15:09,089
+Results go to a SQLite database and a file store;
+
+162
+00:15:09,109 --> 00:15:11,461
+uploaded originals are never modified.
+
+163
+00:15:13,559 --> 00:15:21,114
+The source code is public on GitHub, at github dot com slash kumarshubham20 slash DPR dash Drishti.
+
+164
+00:15:21,134 --> 00:15:24,930
+The page lists the folders, and the branch selector shows main.
+
+165
+00:15:26,573 --> 00:15:29,163
+Below the folders is the README.
+
+166
+00:15:29,183 --> 00:15:38,342
+It explains what the project is, how to install it, and that the NHAI sample documents are not in the repository, because the notice allows them to be
+
+167
+00:15:38,342 --> 00:15:40,833
+used only for the hackathon.
+
+168
+00:15:40,853 --> 00:15:44,080
+A fictitious illustrative package is included instead.
+
+169
+00:15:45,755 --> 00:15:49,301
+To download, click the green Code button, then Download ZIP.
+
+170
+00:15:50,969 --> 00:15:56,729
+Extract the ZIP to a short folder path, such as C colon backslash D P R.
+
+171
+00:15:56,749 --> 00:16:00,979
+A long path can make the installation fail on Windows.
+
+172
+00:16:00,999 --> 00:16:05,442
+In PowerShell, Expand-Archive does the same as right-click, extract all.
+
+173
+00:16:07,055 --> 00:16:13,070
+The application itself is in the folder zero five, source code, D P R underscore drishti:
+
+174
+00:16:13,090 --> 00:16:17,430
+backend, frontend, tests, the requirements files and the start script.
+
+175
+00:16:19,509 --> 00:16:24,394
+Now the installation, exactly as written in the installation guide.
+
+176
+00:16:24,414 --> 00:16:31,485
+These commands were run in PowerShell on the sixth of December, and what you see is their real output.
+
+177
+00:16:31,505 --> 00:16:33,974
+First, python dash dash version:
+
+178
+00:16:33,994 --> 00:16:36,974
+Python three point eleven point nine.
+
+179
+00:16:36,994 --> 00:16:39,971
+Version three point ten or newer is required.
+
+180
+00:16:41,643 --> 00:16:50,664
+python dash m venv dot venv creates a private Python environment inside the project folder, so nothing is installed system-wide.
+
+181
+00:16:50,684 --> 00:16:58,471
+Then pip install dash r requirements dash lock installs the exact library versions the project was tested with.
+
+182
+00:16:58,491 --> 00:17:04,218
+The list confirms FastAPI, uvicorn, PyMuPDF, openpyxl and python-multipart.
+
+183
+00:17:05,889 --> 00:17:10,785
+Optionally, install pytest and run the automated tests. Result:
+
+184
+00:17:10,805 --> 00:17:16,479
+one hundred and ten passed and fifteen skipped, in thirteen and a half seconds.
+
+185
+00:17:16,499 --> 00:17:23,874
+The fifteen skipped tests need the NHAI sample or an OCR engine, which the public repository does not contain.
+
+186
+00:17:25,503 --> 00:17:28,956
+Configuration uses environment variables.
+
+187
+00:17:28,976 --> 00:17:36,240
+Here PORT is set to eighty fifty, and D D underscore DATA underscore DIR to the data folder.
+
+188
+00:17:36,260 --> 00:17:38,888
+There is no separate database step:
+
+189
+00:17:38,908 --> 00:17:43,808
+the SQLite database is created automatically on the first start.
+
+190
+00:17:43,828 --> 00:17:46,786
+There is also no separate frontend server:
+
+191
+00:17:46,806 --> 00:17:51,297
+the same Python process serves the interface and the API.
+
+192
+00:17:51,317 --> 00:17:54,726
+python backend backslash app dot py starts the server.
+
+193
+00:17:56,397 --> 00:17:57,355
+A quick check:
+
+194
+00:17:57,375 --> 00:18:01,714
+the health address answers ok, version three point two.
+
+195
+00:18:01,734 --> 00:18:05,782
+And the authentication state says setup needed: true.
+
+196
+00:18:05,802 --> 00:18:13,245
+On a new installation, the first visitor creates the administrator account, and the administrator then creates the other users.
+
+197
+00:18:14,883 --> 00:18:18,363
+From here, the steps are the ones you have already seen:
+
+198
+00:18:18,383 --> 00:18:23,688
+sign in, create a project, upload documents, and run the analysis.
+
+199
+00:18:23,708 --> 00:18:30,822
+In the clean installation test, uploading the illustrative package gave the same eighteen findings, and both reports opened.
+
+200
+00:18:32,905 --> 00:18:36,824
+What is the server here? It is this computer.
+
+201
+00:18:36,844 --> 00:18:41,506
+One Python process runs uvicorn with the FastAPI backend.
+
+202
+00:18:41,526 --> 00:18:47,779
+The backend handles sign-in, projects, documents, analyses, findings and reports.
+
+203
+00:18:47,799 --> 00:18:54,654
+The frontend is the HTML, CSS and JavaScript that this same process sends to the browser.
+
+204
+00:18:54,674 --> 00:19:01,640
+The database is one SQLite file, and uploaded files are stored in the data folder, under projects and runs.
+
+205
+00:19:03,295 --> 00:19:07,435
+To check that it is running, use Get-NetTCPConnection on the port:
+
+206
+00:19:07,455 --> 00:19:14,350
+the listening address is one two seven dot zero dot zero dot one, so only this computer can connect.
+
+207
+00:19:14,370 --> 00:19:18,541
+Get-Process shows the python process using about one hundred megabytes.
+
+208
+00:19:20,173 --> 00:19:26,819
+To stop the server, press control C in its window, or use Stop-Process with the process number.
+
+209
+00:19:26,839 --> 00:19:30,365
+Afterwards, the port no longer answers.
+
+210
+00:19:30,385 --> 00:19:32,933
+To restart, run the start command again;
+
+211
+00:19:32,953 --> 00:19:37,638
+projects, analyses and decisions are kept in the data folder.
+
+212
+00:19:37,658 --> 00:19:40,978
+The server prints warnings and errors in its window;
+
+213
+00:19:40,998 --> 00:19:44,362
+to keep a log file, redirect its output to a file.
+
+214
+00:19:45,979 --> 00:19:52,716
+Backups are made by an administrator under Settings, Database backups, Create backup now.
+
+215
+00:19:52,736 --> 00:19:58,637
+Copy the backup together with the projects, runs and references folders to another disk.
+
+216
+00:19:58,657 --> 00:20:08,182
+To restore, stop the server, place the backup as drishti dot db in an empty data folder with those folders, and start the server with the data directory
+
+217
+00:20:08,202 --> 00:20:09,671
+pointing there.
+
+218
+00:20:09,691 --> 00:20:14,418
+This procedure was tested in a separate folder, and all eleven checks passed.
+
+219
+00:20:16,081 --> 00:20:17,243
+For troubleshooting:
+
+220
+00:20:17,263 --> 00:20:20,573
+if the page does not open, check the health address;
+
+221
+00:20:20,593 --> 00:20:23,448
+if the port is in use, set another port;
+
+222
+00:20:23,468 --> 00:20:28,773
+if a module is missing, run the install command in the virtual environment.
+
+223
+00:20:28,793 --> 00:20:30,716
+And an important difference:
+
+224
+00:20:30,736 --> 00:20:33,739
+this is a local demonstration server.
+
+225
+00:20:33,759 --> 00:20:43,861
+A production deployment on an office server, with HTTPS, a firewall and scheduled backups, is described in the server manual as an outline, but it has
+
+226
+00:20:43,861 --> 00:20:45,875
+not been carried out.
+
+227
+00:20:45,895 --> 00:20:49,350
+There is no public server, IP address or domain.
+
+228
+00:20:51,383 --> 00:20:58,098
+For the judges, a prepared demonstration environment contains this project with both analyses.
+
+229
+00:20:58,118 --> 00:21:02,768
+Start it with the start demo file, and open the address shown.
+
+230
+00:21:02,788 --> 00:21:10,836
+The user names are judge dot admin, judge dot engineer and judge dot reviewer, with the roles their names describe.
+
+231
+00:21:10,856 --> 00:21:15,618
+The temporary passwords are in a private access document given only to the judges.
+
+232
+00:21:17,261 --> 00:21:25,873
+Each user can change the password under Settings, Change password, with at least eight characters, mixing letters and numbers.
+
+233
+00:21:25,893 --> 00:21:32,282
+An administrator can reset a password, or disable an account, under Users, Edit.
+
+234
+00:21:32,302 --> 00:21:35,609
+After judging, the demonstration accounts should be disabled.
+
+235
+00:21:37,683 --> 00:21:41,148
+Here are the results that were actually measured.
+
+236
+00:21:41,168 --> 00:21:44,023
+One hundred and twenty-five automated tests;
+
+237
+00:21:44,043 --> 00:21:50,148
+on the published code without the sample, one hundred and ten pass and fifteen are skipped.
+
+238
+00:21:50,168 --> 00:21:56,966
+The clean installation from the GitHub ZIP passed. Backup and restore: eleven of eleven.
+
+239
+00:21:56,986 --> 00:22:02,113
+The dependency scan found no known vulnerability in the runtime libraries.
+
+240
+00:22:02,133 --> 00:22:06,327
+On the illustrative package, eight of nine planted groups were reported.
+
+241
+00:22:08,001 --> 00:22:18,081
+All observations from all projects are also listed in one register, with severity, area, document, origin and status, so the officer can filter and
+
+242
+00:22:18,081 --> 00:22:19,286
+follow them to closure.
+
+243
+00:22:21,343 --> 00:22:24,273
+Now the limitations, stated plainly.
+
+244
+00:22:24,293 --> 00:22:28,637
+The checks read the PDF text layer and the saved Excel values;
+
+245
+00:22:28,657 --> 00:22:34,626
+formulas are not re-evaluated, and OCR text is only for verification.
+
+246
+00:22:34,646 --> 00:22:39,683
+Nine rule citations still need confirmation by a highway engineer.
+
+247
+00:22:39,703 --> 00:22:43,523
+The parsers were tuned on one consultant's layout.
+
+248
+00:22:43,543 --> 00:22:50,739
+There is no accuracy figure yet, because fewer than thirty officer decisions exist on real documents.
+
+249
+00:22:50,759 --> 00:22:55,884
+It was tested only in Chromium browsers, and it has not been deployed to a server.
+
+250
+00:22:57,565 --> 00:22:58,500
+Next steps:
+
+251
+00:22:58,520 --> 00:23:01,239
+expert verification of the rule library;
+
+252
+00:23:01,259 --> 00:23:03,932
+using officer-verified OCR values;
+
+253
+00:23:03,952 --> 00:23:07,909
+measuring precision and recall on labelled past DPRs;
+
+254
+00:23:07,929 --> 00:23:12,386
+more parsers and rate checks against a verified schedule of rates;
+
+255
+00:23:12,406 --> 00:23:14,918
+and a central deployment with single sign-on.
+
+256
+00:23:16,955 --> 00:23:17,776
+To conclude:
+
+257
+00:23:17,796 --> 00:23:24,515
+DPR Drishti turns a multi-volume DPR into traceable observations that an officer can check and decide:
+
+258
+00:23:24,535 --> 00:23:29,851
+what is wrong, where it is, which requirement applies, and what to do.
+
+259
+00:23:29,871 --> 00:23:33,499
+It assists NHAI's experts and appraisal committees;
+
+260
+00:23:33,519 --> 00:23:35,635
+it does not replace them.
+
+261
+00:23:35,655 --> 00:23:40,545
+The source code, the guides and the illustrative data are on GitHub.
+
+262
+00:23:40,565 --> 00:23:41,690
+Thank you for watching.
+

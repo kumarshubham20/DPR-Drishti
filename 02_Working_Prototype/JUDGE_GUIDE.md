@@ -1,35 +1,32 @@
-# DPR Drishti – Guide for evaluators (about 10 minutes)
+# DPR Drishti – guide for evaluators (about 10 minutes)
+
+This guide uses the fictitious package in `11_Illustrative_Demo_Data` (ILLUSTRATIVE DEMONSTRATION DATA), so anyone
+can repeat it. The NHAI sample package is not published, as the hackathon terms require.
 
 ## Start it
 
 1. Install Python 3.10 or newer (Windows: tick "Add Python to PATH").
-2. Optional, for the one-click demo: put the hackathon sample data (the 4 NHAI zips as downloaded, or their unzipped folders) in a folder named
-   `sample_data` **next to** the `dpr_drishti` folder (`05_Source_Code/sample_data`). The sample data is not in this package, as the hackathon terms require.
-3. Double-click `05_Source_Code/dpr_drishti/START_DPR_DRISHTI.bat`. It installs five libraries and opens http://127.0.0.1:8000.
-   On Linux / macOS: `pip install -r requirements.txt`, then `cd backend && python -m uvicorn app:app --port 8000`.
-4. On first start, create the administrator account (your own user name and password). Add an engineer or reviewer under **Users** if you
-   want to try the role rules.
+2. Double-click `05_Source_Code/dpr_drishti/START_DPR_DRISHTI.bat`. It installs five libraries and opens http://127.0.0.1:8000.
+   On Linux / macOS: `pip install -r requirements.txt`, then `cd backend && python app.py`.
+3. On first start, create the administrator account with your own user name and password.
+   Add an engineer and a reviewer under **Users** to try the role rules.
 
-## What to look at
+## Walk-through
 
 | # | Where | What you should see |
 |---|---|---|
-| 1 | Home → **▶ Analyse NHAI sample** | 10 documents read and checked in seconds; the review steps fill in. |
-| 2 | Analysis → **Findings** | 27 findings with severity, evidence (document + page / cell), rule, suggested action; all "Pending officer review". |
-| 3 | Click a finding → **Open evidence** | The PDF page with the value highlighted. |
-| 4 | **Reject** a finding without a remark | Refused: a reason is required for Rejected / Uncertain. |
-| 5 | **Cross-document** tab | Schedule B ↔ DPR structures, TCS schedule ↔ Schedule B, TCS ↔ drawings, counts, completeness – side by side. |
-| 6 | **Technical validation** | 134 rows: Pass / Potential Non-Compliance / Unable to Verify / Manual review, each with its basis and "Cited, not verified" where applicable. |
-| 7 | **BOQ audit** → reconciliation card | DPR Table 10-1 vs workbook recap: 14 of 17 sub-estimates match; Bus Bay differs by +14.3 %. Click **Review** to record a decision. |
-| 8 | **BOQ audit** → findings | Qty × Rate, totals, recap, percentage lines recomputed; #REF! cells and untotalled blocks. |
-| 9 | **Documents** tab | Pages without a text layer are listed. With the optional OCR engine (`requirements-ocr.txt`) they are read for verification only: open the line list of the drawing page (p. 133) to see the flagged lines. Without it, values are entered manually. |
-| 10 | **Rule library** tab | Rule catalogue: 25 checks, each with inputs, method, condition, evidence and verification status. |
-| 11 | **AI accuracy & trust** | Precision / recall / F1 only from officer decisions; "No accuracy claim can be made yet" until 30 decisions; confusion matrix with TN "not measured". |
-| 12 | **Change impact** | Upload a revised document as a new version, re-analyse, and compare: changed values and fixed / open / new findings. |
-| 13 | **Reports** | Consolidated, technical, BOQ, discrepancy and intelligence reports (HTML / print to PDF) and the Excel register. |
+| 1 | **Projects → New project** | Create a project, for example "NH-000X demo" |
+| 2 | Project → **Documents** → upload the six files of `11_Illustrative_Demo_Data/pkg_v1` | Each file is classified (DPR main report, Schedule B, Schedule D, TCS schedule, TCS drawings, cost estimate) |
+| 3 | **Run analysis** | 18 findings: 2 critical, 13 major, 1 minor, 2 advisory, all "Pending officer review" |
+| 4 | Open **OBS-001** → **Open page with highlight** | The Schedule B page with the 4.5 m clearance of the VUP at 18+400 highlighted |
+| 5 | **Technical validation** | 18 Pass, 2 Potential Non-Compliance, 1 Unable to Verify, each with its limit and source |
+| 6 | **Cross-document comparison** | VUPs 4 vs 3 and box culverts 5 vs 4 between the DPR and Schedule B; TCS gap 27+300 to 27+400 |
+| 7 | **BOQ & cost audit** | Sub-estimate 2: Rs 96,30,000 in the DPR, Rs 1,46,00,000 in the workbook (+51.61 %); Abs-Road total 1,85,40,000 vs items 1,94,40,000 |
+| 8 | Decide a finding as a reviewer | "Not a problem" and "Uncertain" need a remark; every decision is logged |
+| 9 | Upload `pkg_r2/Schedule B - NH-000X Demo.pdf` as a revised version, run again, open **Change impact** | 2 fixed, 16 still open, 1 new |
+| 10 | **Reports** | Consolidated report, Excel observation register, letter to the consultant |
 
-## Ground rules the prototype follows
+`11_Illustrative_Demo_Data/pkg_v1/PLANTED_ISSUES.md` lists what was planted. DPR Drishti found 8 of the 9 planted groups;
+it did not flag the design-speed conflict (100 km/h in the DPR, 80 km/h in Schedule D).
 
-- Findings are machine results until an officer decides. Nothing is auto-approved.
-- No engineering standard, coordinate, rate or accuracy figure is invented. Where data is missing the screen says "not available" or "Unable to Verify".
-- Synthetic test material is labelled SYNTHETIC and kept out of the accuracy figures.
+More detail: `08_Installation_Guide/DPR_Drishti_User_Manual.pdf`.

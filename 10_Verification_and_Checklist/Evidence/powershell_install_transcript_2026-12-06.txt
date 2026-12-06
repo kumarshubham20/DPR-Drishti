@@ -1,0 +1,83 @@
+﻿
+PS C:\DPRVIDEO> Get-Item DPR-Drishti-main.zip | Select-Object Name, Length
+
+Name                 Length
+----                 ------
+DPR-Drishti-main.zip 661182
+
+PS C:\DPRVIDEO> Expand-Archive DPR-Drishti-main.zip -DestinationPath C:\DPRVIDEO\src
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Get-ChildItem -Name
+backend
+frontend
+tests
+.gitignore
+config.example.env
+README.md
+requirements-lock.txt
+requirements-ocr.txt
+requirements.txt
+START_DPR_DRISHTI.bat
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> python --version
+Python 3.11.9
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> python -m venv .venv
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> .venv\Scripts\python -m pip install -q -r requirements-lock.txt
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> .venv\Scripts\python -m pip list | Select-String "fastapi|uvicorn|PyMuPDF|openpyxl|multipart"
+
+fastapi           0.142.4
+openpyxl          3.1.5
+pymupdf           2.2
+pymupdf_layout    2.2
+pymupdf4llm       2.2
+python-multipart  0.0.32
+uvicorn           0.54.0
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> .venv\Scripts\python -m pip install -q pytest httpx
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> .venv\Scripts\python -m pytest -q | Select-Object -Last 2
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+110 passed, 15 skipped, 3 warnings in 13.53s
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> $env:PORT = "8050"; $env:DD_DATA_DIR = "C:\DPRVIDEO\data"
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> .venv\Scripts\python backend\app.py --no-browser    (started in a second window)
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Invoke-RestMethod http://127.0.0.1:8050/api/health
+
+  ok version              time
+  -- -------              ----
+True 3.2     1796564866.236785
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Invoke-RestMethod http://127.0.0.1:8050/api/auth/state
+
+setup_needed user
+------------ ----
+        True
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Get-NetTCPConnection -LocalPort 8050 -State Listen | Select-Object LocalAddress, LocalPort, State, OwningProcess
+
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+127.0.0.1         8050 Listen         22840
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Get-Process -Id 22840 | Select-Object Id, ProcessName, @{n='MemoryMB';e={[math]::Round($_.WorkingSet64/1MB)}}
+
+   Id ProcessName MemoryMB
+   -- ----------- --------
+22840 python3.11       100
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Stop-Process -Id 22840
+
+
+PS C:\DPRVIDEO\src\kumarshubham20-DPR-Drishti-73d1f02\05_Source_Code\dpr_drishti> Test-NetConnection 127.0.0.1 -Port 8050 -InformationLevel Quiet -WarningAction SilentlyContinue
+False
+

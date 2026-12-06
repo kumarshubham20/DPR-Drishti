@@ -45,7 +45,7 @@ In this final round:
 | 1 | Install and integrate OCR; test on real image-only pages | **COMPLETE** (for the pages in the sample) | RapidOCR 1.4.4 from PyPI in `_venv_ocr` (the global Python is untouched). All 6 pages read at their original page numbers, details in TEST_REPORT §3. The drawing p.133 is correctly flagged "low confidence" (Ø→0, a misread symbol, garbled small text). Every page stays "needs human verification"; reject or uncertain need a reason (live check 11/11). The same 27 findings with OCR on, so OCR text never reaches the checks. New tests: readability rules, per-line flags, page numbers, real engine on a synthetic image page. OCR of scanned **text-heavy** pages is **NOT VERIFIED**: the sample has none. |
 | 2 | Dependency vulnerability scan | **COMPLETE** | pip-audit 2.10.1 → `04_Technical_Documentation/DEPENDENCY_AUDIT.md`. Runtime and OCR packages: **0 vulnerabilities**. Test tool pytest 8.4.2 (Moderate, UNIX-only) upgraded to 9.0.3 in the isolated environment; 125/125 tests pass. The 86 advisories in 12 unrelated packages of the PC's global Python are listed with severity and fix version. None is imported by DPR Drishti (checked). **They were not upgraded** because other software of yours uses them; that is your decision. |
 | 3 | Clause-verification register | Register **COMPLETE** · engineer confirmation **NOT COMPLETE** (your action) | `CLAUSE_VERIFICATION_REGISTER.md` and `.xlsx`, generated from the code. 25 checks: **0 verified, 9 "CITED – NOT VERIFIED"** (CV-01…CV-09: C01 TCS ×4, C03 service-road width, C06 clearance V and H, C08 design speed, C11 TCS drawings), **16 with no external standard**. Each row lists the cited clause, the exact limits the software uses, what to confirm, and blank sign-off columns. Nothing is certified automatically. |
-| 4 | Verify the 3 DPR ↔ BOQ discrepancies independently | **COMPLETE** | `03_…/Real_NHAI_sample_NH-753B/RECONCILIATION_INDEPENDENT_VERIFICATION.md`. A separate script read DPR p.51 (Table 10-1) and workbook RECAP (HAM), C10 / C17 / C20 with their formulas. Results: **No. 8** −18,48,658.86; **No. 14** −5,923.04; **No. 17 Bus Bay** DPR Rs 78,84,312 vs workbook Rs 90,10,982 (7 × 7,51,905.86 + 20 × 1,87,382 = 90,10,981.02, rounded up) = **+11,26,670 (+14.29 %)**. These three explain the full gap between the totals (Rs 7,27,911.49). Arithmetic leads, not confirmed causes: the DPR Bus Bay figure equals 6 bays + 18 shelters at the same rates, and the No. 8 gap equals one PUP (Rs 18,48,659.16). No. 14 is unexplained. The app's figures equal the independent ones exactly. |
+| 4 | Verify the 3 DPR ↔ BOQ discrepancies independently | **COMPLETE** | A separate script read the DPR cost table and the workbook recap cells with their formulas and confirmed the same three sub-estimate differences, which explain the full gap between the totals. The amounts and their breakdown come from the NHAI sample and are given only in the submission to NHAI. The app's figures equal the independent ones exactly. |
 | 5 | Evidence for 4 criteria and 5 deliverables | **COMPLETE** (evidence) · Deliverable 2 video **NOT COMPLETE** | Sections F and G |
 | 6 | Re-run all tests and checks after the changes | **COMPLETE** | Section E |
 | 7 | Demo on 8020; clean copy holds the latest code | **COMPLETE** | Demo: 3 role logins, permissions, both projects, all reports: ALL PASS. A fresh analysis on the demo shows OCR and reconciliation. Clean copy: 62/62 files identical to the verified code (SHA-256). |
@@ -154,7 +154,7 @@ In this final round:
 
 ## K. Risks and limitations
 
-- Machine findings are for officer review, not official NHAI findings. The Bus Bay and PUP explanations are arithmetic leads only.
+- Machine findings are for officer review, not official NHAI findings. The explanations of the cost differences are arithmetic leads only.
 - OCR misreads symbols (Ø, °, ±) and small or rotated drawing text. The flags reduce the risk, but every OCR value must be checked against the page.
 - The judge's default install (START_DPR_DRISHTI.bat) has no OCR. Image-only pages then go to manual entry; OCR needs `requirements-ocr.txt` (about 100 MB).
 - Parsers are tuned to the NH-753B layout; other layouts may report "not available".
@@ -162,9 +162,9 @@ In this final round:
 
 ## L. Exact locations
 
-Submission folder: **`C:\Users\Subham\OneDrive\Desktop\NHAI Hackathon 8.0 – HighwayAI Proposal\DPR_Drishti_Final_Submission\`**
+Submission folder: **`<project folder>\DPR_Drishti_Final_Submission\`**
 
-Final ZIP (the file to upload): **`C:\Users\Subham\OneDrive\Desktop\NHAI Hackathon 8.0 – HighwayAI Proposal\DPR_Drishti_v3.2_Final_Submission.zip`**
+Final ZIP (the file to upload): **`<project folder>\DPR_Drishti_v3.2_Final_Submission.zip`**
 - Contains `README_FIRST.txt`, this report, and folders `01`–`05`.
 - Excludes `_doc_src`, the virtual environments, scratch and audit scripts, databases, demo credentials and the original NHAI documents.
 - Size, SHA-256 and the post-extraction test results are recorded in `DPR_Drishti_v3.2_Final_Submission.zip.CHECK.txt` next to the ZIP.

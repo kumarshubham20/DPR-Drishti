@@ -1,0 +1,30 @@
+DPR Drishti - narrated demonstration videos
+============================================
+
+Titles
+  DPR Drishti - Full narrated demonstration (NHAI Innovation Hackathon 8.0)   23 min 43 s
+  DPR Drishti - Overview (NHAI Innovation Hackathon 8.0)                        2 min 40 s
+
+Description
+  DPR Drishti reviews highway Detailed Project Report (DPR) packages and links every finding to the page or
+  cell it came from. The engineer decides. The full demonstration covers installation from GitHub in
+  PowerShell, sign-in and roles, projects and upload, analysis, every results tab (findings with evidence,
+  technical validation, cross-document comparison, BOQ and cost audit, GIS, change impact for a revised
+  package), the engineer's review, reports, administration, backups and server operation, testing evidence
+  and stated limitations. The overview is a short summary of the same.
+
+Voice disclosure
+  The narration is spoken by a computer-generated voice (Microsoft neural text-to-speech, voice
+  en-IN-PrabhatNeural). It is not a human recording. There is no music and there are no sound effects.
+
+Data disclosure
+  All screens show the real DPR Drishti 3.2 application running locally on a Windows laptop, with a
+  fictitious project, NH-000X, labelled ILLUSTRATIVE DEMONSTRATION DATA. No NHAI sample document is shown.
+  Findings are machine-generated and remain pending officer review.
+
+Technical
+  MP4, H.264 1920x1080 at 30 fps, AAC 48 kHz mono, English captions embedded (mov_text) and as SRT files.
+
+Links
+  Source code: https://github.com/kumarshubham20/DPR-Drishti
+  Video link: to be added by the author after upload.

@@ -1,0 +1,116 @@
+1
+00:00:00,395 --> 00:00:04,439
+This overview is narrated by a computer-generated voice.
+
+2
+00:00:04,459 --> 00:00:11,539
+All screens are the real DPR Drishti application with a fictitious project labelled Illustrative Demonstration Data.
+
+3
+00:00:13,169 --> 00:00:19,554
+DPR Drishti is a working prototype for the NHAI Innovation Hackathon 8.0.
+
+4
+00:00:19,574 --> 00:00:28,043
+It reads a complete Detailed Project Report package, checks the documents against each other and against the rule book, and writes evidence-linked
+
+5
+00:00:28,063 --> 00:00:30,324
+observations for the officer to decide.
+
+6
+00:00:31,991 --> 00:00:36,069
+The engineer uploads PDFs and Excel workbooks.
+
+7
+00:00:36,089 --> 00:00:45,012
+The system extracts tables and values with their pages, runs twenty-five catalogued checks, and writes each finding with its evidence.
+
+8
+00:00:45,032 --> 00:00:47,646
+The officer decides, and the reports follow.
+
+9
+00:00:49,325 --> 00:00:55,896
+On the illustrative package, ten pages from six documents were read, and eighteen findings were reported:
+
+10
+00:00:55,916 --> 00:00:59,700
+two critical, thirteen major, one minor and two advisory.
+
+11
+00:01:01,355 --> 00:01:07,490
+Each finding says what is wrong, why it matters, and where to see it. This one:
+
+12
+00:01:07,510 --> 00:01:14,533
+the vertical clearance at chainage eighteen plus four hundred is four point five metres, against five point five required.
+
+13
+00:01:16,193 --> 00:01:19,671
+One click opens the PDF page with the value highlighted.
+
+14
+00:01:21,335 --> 00:01:24,906
+Technical schedules are compared with Schedule B by chainage:
+
+15
+00:01:24,926 --> 00:01:28,063
+a missing stretch, and a cross-section type that differs.
+
+16
+00:01:29,693 --> 00:01:33,526
+The cost summary of the report is reconciled with the workbook:
+
+17
+00:01:33,546 --> 00:01:37,296
+sub-estimate two differs by forty-nine lakh seventy thousand rupees.
+
+18
+00:01:38,939 --> 00:01:45,042
+After a resubmission, the revision check shows two findings fixed, sixteen still open and one new.
+
+19
+00:01:46,721 --> 00:01:48,986
+The officer decides every finding:
+
+20
+00:01:49,006 --> 00:01:54,674
+a problem, a problem to edit, not a problem, or uncertain, with a remark.
+
+21
+00:01:54,694 --> 00:01:56,183
+Every decision is logged.
+
+22
+00:01:57,863 --> 00:02:07,821
+One hundred and twenty-five automated tests, a verified clean installation from GitHub, backup and restore eleven of eleven, and no known vulnerability
+
+23
+00:02:07,841 --> 00:02:09,964
+in the runtime libraries.
+
+24
+00:02:09,984 --> 00:02:15,109
+One planted problem, a design-speed conflict, was not detected, and we say so.
+
+25
+00:02:16,805 --> 00:02:18,217
+The limits are stated:
+
+26
+00:02:18,237 --> 00:02:26,169
+text layer only, nine citations awaiting expert confirmation, no accuracy figure yet, and no server deployment.
+
+27
+00:02:27,827 --> 00:02:30,887
+DPR Drishti assists NHAI's officers;
+
+28
+00:02:30,907 --> 00:02:33,042
+it does not replace them.
+
+29
+00:02:33,062 --> 00:02:38,721
+The full demonstration video, the source code and the guides are available. Thank you.
+

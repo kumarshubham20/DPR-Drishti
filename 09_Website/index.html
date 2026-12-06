@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DPR Drishti – evidence-linked review of NHAI DPRs</title>
-<meta name="description" content="DPR Drishti reviews NHAI Detailed Project Report packages and links every finding to its source page or cell. NHAI Innovation Hackathon 8.0 entry.">
+<title>DPR Drishti – evidence-linked review of highway DPRs</title>
+<meta name="description" content="DPR Drishti reviews highway Detailed Project Report packages and links every finding to its source page or cell. An entry to the NHAI Innovation Hackathon 8.0.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -14,38 +14,38 @@
   <a class="brand" href="#top">DPR Drishti</a>
   <nav class="main" aria-label="Sections">
     <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#checks">What it checks</a>
-    <a href="#results">Results</a><a href="#screens">Screens</a><a href="#tech">Technology</a>
-    <a href="#limits">Status &amp; limits</a><a href="#docs">Documents</a>
+    <a href="#demo">Demonstration</a><a href="#screens">Screens</a><a href="#video">Video</a>
+    <a href="#tech">Technology</a><a href="#evidence">Testing</a><a href="#limits">Limits</a><a href="#docs">Documents</a>
   </nav>
 </div></header>
 
-<div class="notice" role="note"><div class="wrap">Presentation site for the NHAI Innovation Hackathon 8.0 jury. Screenshots and figures come from the local prototype running on the NHAI sample package (NH-753B), so this site is not for public hosting.</div></div>
+<div class="notice" role="note"><div class="wrap">Every screenshot and figure on this site comes from the real DPR Drishti 3.2 application running on a fictitious package, NH-000X, marked <span class="tag-illus">ILLUSTRATIVE DEMONSTRATION DATA</span>. No NHAI sample document is shown or published here.</div></div>
 
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1>DPR Drishti</h1>
-    <p class="lede">Every finding linked to the page and the cell it came from. The engineer decides.</p>
+    <p class="lede">Every finding is linked to the page or cell it came from. The engineer decides.</p>
     <div class="facts">
-      <div><b>509 pages</b><span>+ 74-sheet estimate, the real NHAI sample</span></div>
-      <div><b>7.5 s</b><span>to analyse all of it, offline on a laptop</span></div>
-      <div><b>27</b><span>evidence-linked findings</span></div>
+      <div><b>18</b><span>evidence-linked findings on the 6-document demonstration package</span></div>
+      <div><b>8 of 9</b><span>planted issue groups found; the one it missed is stated below</span></div>
+      <div><b>Offline</b><span>runs on one Windows laptop, documents never leave it</span></div>
     </div>
   </div>
-  <figure><img src="assets/02_run_summary.jpg" alt="DPR Drishti analysis summary for the NH-753B sample: 27 findings by severity and topic" width="800" height="500"><figcaption>Analysis summary · local prototype · NHAI sample run</figcaption></figure>
+  <figure><img src="assets/09_run_summary.jpg" alt="DPR Drishti analysis summary for the illustrative NH-000X package: 18 findings by severity and topic" width="1600" height="900"><figcaption>Analysis summary · real application · illustrative NH-000X package</figcaption></figure>
 </div></section>
 
 <section class="blk" id="problem"><div class="wrap split">
   <div>
     <div class="km">km 0+000 · The problem</div>
     <h2>A DPR is hundreds of pages that have to agree with each other</h2>
-    <p>Schedule B, the DPR report, the typical cross-sections, the drawings and the cost estimate are prepared and revised separately. Values drift apart: a structure count here, a carriageway width there, a cost total that no longer matches its workbook.</p>
+    <p>Schedule B, the DPR report, the typical cross-section schedule, the drawings and the cost estimate are prepared and revised separately. Values drift apart: a structure count here, a carriageway width there, a cost total that no longer matches its workbook.</p>
     <p>Reviewers check all of this by hand, against IRC and MoRTH limits, chainage by chainage. Mismatches that slip through tend to come back later as change-of-scope claims.</p>
   </div>
   <div>
     <h3>What DPR Drishti does about it</h3>
     <ul class="plain">
-      <li>Reads the whole package at once: PDF text, Excel values and, optionally, scanned pages.</li>
+      <li>Reads the whole package at once: PDF text, saved Excel values and, optionally, scanned pages.</li>
       <li>Checks consistency across documents, technical limits, schedules, completeness and costs.</li>
       <li>Shows every finding with its source page or cell, so it can be checked in seconds.</li>
       <li>Leaves the decision to the engineer, with a reason and an audit trail.</li>
@@ -58,11 +58,12 @@
   <h2>One upload, five checks, one engineer's decision</h2>
   <ol class="steps">
     <li><h3>Extract</h3><p>Text layer of each PDF page and saved Excel values. Image-only pages go to optional OCR, shown for verification only.</p></li>
-    <li><h3>Validate</h3><p>25 rules for geometry, clearances, cross-sections, service roads and design speed.</p></li>
-    <li><h3>Cross-check</h3><p>Schedule B ↔ report ↔ cross-sections ↔ drawings ↔ estimate, matched by chainage.</p></li>
-    <li><h3>Reconcile</h3><p>DPR cost tables against the BOQ workbook, sub-estimate by sub-estimate.</p></li>
-    <li><h3>Review</h3><p>Accept, modify, reject or mark uncertain. Reasons are required; every decision is logged.</p></li>
+    <li><h3>Validate</h3><p>Clearances, cross-sections, service roads, design speed and carriageway width against an editable rule book.</p></li>
+    <li><h3>Cross-check</h3><p>Schedule B ↔ report ↔ cross-section schedule ↔ drawings ↔ estimate, matched by chainage.</p></li>
+    <li><h3>Reconcile</h3><p>DPR cost tables against the BOQ workbook, sub-estimate by sub-estimate, with arithmetic recomputed.</p></li>
+    <li><h3>Review</h3><p>Yes it's a problem, problem but edit it, not a problem, or uncertain. Reasons are required; every decision is logged.</p></li>
   </ol>
+  <figure class="diagram"><a href="assets/workflow.png"><img src="assets/workflow.png" alt="Workflow diagram: upload, extract, check, observe, officer decides, report, resubmission, trust loop" width="1920" height="1080" loading="lazy"></a><figcaption>End-to-end review workflow. Select the diagram to open it full size.</figcaption></figure>
 </div></section>
 
 <section class="blk" id="checks"><div class="wrap">
@@ -70,121 +71,162 @@
   <h2>The five required areas and three more, with honest status labels</h2>
   <div class="legend" aria-label="Status legend">
     <span><span class="st ok">Working</span> built and tested</span>
-    <span><span class="st sample">Sample result</span> shown on the real NHAI sample</span>
     <span><span class="st lim">Limited</span> works with a stated limit</span>
     <span><span class="st plan">Planned</span> not built yet</span>
   </div>
-  <div class="feat"><h3>Extraction and OCR</h3><p><span class="st ok">Working</span> <span class="st lim">Limited</span> Structures, cross-section stretches, service roads, drawings and cost tables are extracted from text-layer PDFs and Excel with their page numbers. OCR reads image-only pages (6 of 6 in the sample) and flags unreliable output, but OCR text never feeds the checks, and scanned text-heavy pages are untested because the sample has none.</p></div>
+  <div class="feat"><h3>Extraction and OCR</h3><p><span class="st ok">Working</span> <span class="st lim">Limited</span> Structures, cross-section stretches, service roads, drawings and cost tables are extracted from text-layer PDFs and Excel with their page numbers. OCR reads image-only pages and flags unreliable output, but OCR text never feeds the checks.</p></div>
   <div class="feat"><h3>Technical validation</h3><p><span class="st ok">Working</span> <span class="st lim">Limited</span> Each parameter is shown with its value, limit, status and source page. Nine rules cite an IRC/MoRTH clause; all nine are marked <i>cited – not verified</i> until a highway engineer confirms them.</p></div>
-  <div class="feat"><h3>Schedule and cross-document consistency</h3><p><span class="st ok">Working</span> <span class="st sample">Sample result</span> Schedule B is compared with the report, the cross-section schedule, the drawings and the estimate, item by item and by chainage, with a page link on both sides.</p></div>
-  <div class="feat"><h3>Completeness</h3><p><span class="st ok">Working</span> Expected documents and sections are listed as present or missing, for example cross-section types without a drawing.</p></div>
-  <div class="feat"><h3>Structured observations</h3><p><span class="st ok">Working</span> Findings become observations only after an engineer's decision, and are exported as an Excel observation register and printable reports.</p></div>
-  <div class="feat"><h3>Cost reconciliation</h3><p><span class="st ok">Working</span> <span class="st sample">Sample result</span> <span class="st lim">Limited</span> Report totals are reconciled with the BOQ workbook. Saved values are recomputed (quantity × rate, totals); Excel formulas themselves are not re-evaluated.</p></div>
-  <div class="feat"><h3>Change impact, GIS and trust</h3><p><span class="st ok">Working</span> Compares revised packages (demonstrated on a labelled synthetic revision). Maps only coordinates found in the documents. Reports accuracy only from engineers' decisions, and declines to with fewer than 30.</p></div>
+  <div class="feat"><h3>Schedule and cross-document consistency</h3><p><span class="st ok">Working</span> Schedule B is compared with the report, the cross-section schedule, the drawings and the estimate, item by item and by chainage, with a page link on both sides.</p></div>
+  <div class="feat"><h3>Completeness</h3><p><span class="st ok">Working</span> Expected documents and sections are listed as present or missing, for example a schedule that was not supplied.</p></div>
+  <div class="feat"><h3>Structured observations</h3><p><span class="st ok">Working</span> Every finding has an ID, severity, evidence, the requirement relied upon and a suggested action, and stays <i>pending officer review</i> until an engineer decides. Exported as an Excel register and printable reports.</p></div>
+  <div class="feat"><h3>Cost reconciliation</h3><p><span class="st ok">Working</span> <span class="st lim">Limited</span> Report totals are reconciled with the BOQ workbook. Saved values are recomputed (quantity × rate, totals); Excel formulas themselves are not re-evaluated.</p></div>
+  <div class="feat"><h3>Change impact, GIS and trust</h3><p><span class="st ok">Working</span> Compares a revised package with the earlier one. Maps only coordinates found in the documents. Reports accuracy only from engineers' decisions, and declines to with fewer than 30.</p></div>
   <div class="feat"><h3>Rate checks against a schedule of rates</h3><p><span class="st plan">Planned</span> Needs a verified schedule of rates, which was not available.</p></div>
 </div></section>
 
-<section class="blk" id="results"><div class="wrap">
-  <div class="km">km 0+300 · Results</div>
-  <h2>On the real NHAI sample package, NH-753B</h2>
-  <p>Local test run of 6 December 2026. One package; not a production deployment.</p>
+<section class="blk" id="demo"><div class="wrap">
+  <div class="km">km 0+300 · Demonstration</div>
+  <h2>On the illustrative package NH-000X</h2>
+  <p>A fictitious 22.5 km widening project: 6 documents, 10 pages and sheets, with known issues planted on purpose so the result can be checked. Local run of 6 December 2026.</p>
   <div class="nums">
-    <div><b>27</b><span>findings: 2 critical, 17 major, 5 minor, 3 advisory</span></div>
-    <div><b>134</b><span>technical-validation rows with source pages</span></div>
-    <div><b>3</b><span>DPR ↔ BOQ cost differences, independently confirmed</span></div>
-    <div><b>22 s</b><span>full analysis including OCR of 6 image-only pages</span></div>
+    <div><b>18</b><span>findings: 2 critical, 13 major, 1 minor, 2 advisory</span></div>
+    <div><b>21</b><span>validation rows: 18 pass, 2 potential non-compliance, 1 unable to verify</span></div>
+    <div><b>8 of 9</b><span>planted issue groups found</span></div>
+    <div><b>2 · 16 · 1</b><span>fixed, still open and new after the revised package</span></div>
   </div>
   <div class="split">
     <div>
-      <h3>A cost difference, traced to the cells</h3>
+      <h3>Three findings, each traced to its source</h3>
       <div class="tablewrap"><table>
-        <thead><tr><th scope="col">Sub-estimate</th><th scope="col">DPR − workbook (Rs)</th></tr></thead>
+        <thead><tr><th scope="col">Finding</th><th scope="col">What the documents say</th></tr></thead>
         <tbody>
-        <tr><td>No. 8</td><td>−18,48,658.86</td></tr>
-        <tr><td>No. 14</td><td>−5,923.04</td></tr>
-        <tr><td>No. 17 Bus Bay</td><td>+11,26,670 (+14.29 %)</td></tr>
+        <tr><td>OBS-010 Box culverts</td><td>DPR main report: 5. Schedule B detailed list: 4.</td></tr>
+        <tr><td>Sub-estimate 2 Structures</td><td>DPR Rs 96,30,000; BOQ workbook Rs 1,46,00,000; difference Rs 49,70,000 (+51.61 %).</td></tr>
+        <tr><td>Abs-Road row 7</td><td>Total shown Rs 1,85,40,000; sum of item amounts Rs 1,94,40,000.</td></tr>
         </tbody></table></div>
-      <p style="margin-top:12px">The DPR's Table 10-1 (p.51) disagrees with the workbook's RECAP sheet in these three places, which explain the full gap between the totals. The Bus Bay figure in the report equals 6 bays and 18 shelters; the workbook has 7 and 20. These are leads for the engineer, not confirmed causes.</p>
+      <p style="margin-top:12px"><b>What it missed:</b> the design-speed conflict planted in the package (100 km/h in one document, 80 km/h in another) was not flagged. This is listed as an open improvement.</p>
     </div>
-    <figure style="margin:0"><img src="assets/05_boq_reconciliation.jpg" alt="DPR versus BOQ reconciliation table with three differing sub-estimates highlighted" width="800" height="500" loading="lazy" style="border:1px solid var(--line);border-radius:6px"><figcaption style="font-size:.85rem;color:var(--mute);margin-top:6px">DPR ↔ BOQ reconciliation · local prototype · NHAI sample run</figcaption></figure>
+    <figure style="margin:0"><img src="assets/19_recon.jpg" alt="DPR versus BOQ reconciliation table for the illustrative package, with the sub-estimate 2 difference" width="1600" height="900" loading="lazy" style="border:1px solid var(--line);border-radius:6px"><figcaption style="font-size:.85rem;color:var(--mute);margin-top:6px">DPR ↔ BOQ reconciliation · illustrative NH-000X package</figcaption></figure>
   </div>
+  <p style="margin-top:18px">Full output: <a href="docs/DPR_Drishti_Sample_Discrepancy_Report_Illustrative.pdf">sample discrepancy report</a> (PDF, 17 pages), produced by the application itself.</p>
 </div></section>
 
 <section class="blk" id="screens"><div class="wrap">
   <div class="km">km 0+400 · Screens</div>
-  <h2>The prototype</h2>
-  <p>Real screenshots from the local prototype on the NHAI sample. Select one to open it full size.</p>
+  <h2>The application</h2>
+  <p>Screenshots of the real application with the illustrative package. Select one to open it full size.</p>
   <div class="gal">
-    <figure><a href="assets/01_dashboard.jpg"><img src="assets/01_dashboard.jpg" alt="Dashboard with projects and recent analyses" loading="lazy" width="800" height="500"></a><figcaption>Dashboard</figcaption></figure>
-    <figure><a href="assets/06_finding_evidence.jpg"><img src="assets/06_finding_evidence.jpg" alt="Guided review of a finding with its source cells and decision buttons" loading="lazy" width="800" height="500"></a><figcaption>Guided review with source evidence</figcaption></figure>
-    <figure><a href="assets/03_cross_document.jpg"><img src="assets/03_cross_document.jpg" alt="Cross-document comparison table with page links on both sides" loading="lazy" width="800" height="500"></a><figcaption>Cross-document comparison</figcaption></figure>
-    <figure><a href="assets/04_technical_validation.jpg"><img src="assets/04_technical_validation.jpg" alt="Technical validation rows with value, limit, status and page" loading="lazy" width="800" height="500"></a><figcaption>Technical validation</figcaption></figure>
-    <figure><a href="assets/09_ocr.jpg"><img src="assets/09_ocr.jpg" alt="OCR results with readability verdict per page and flagged lines" loading="lazy" width="800" height="500"></a><figcaption>OCR of image-only pages, with flags</figcaption></figure>
-    <figure><a href="assets/07_gis.jpg"><img src="assets/07_gis.jpg" alt="GIS page marking the highway alignment as unavailable" loading="lazy" width="800" height="500"></a><figcaption>GIS: alignment marked unavailable, not invented</figcaption></figure>
+    <figure><a href="assets/03_dashboard.jpg"><img src="assets/03_dashboard.jpg" alt="Dashboard with projects and recent analyses" loading="lazy" width="1600" height="900"></a><figcaption>Dashboard</figcaption></figure>
+    <figure><a href="assets/11_observation.jpg"><img src="assets/11_observation.jpg" alt="A finding with its evidence, requirement and suggested action" loading="lazy" width="1600" height="900"></a><figcaption>A finding with its evidence</figcaption></figure>
+    <figure><a href="assets/13_page_viewer.jpg"><img src="assets/13_page_viewer.jpg" alt="Source PDF page opened with the cited value highlighted" loading="lazy" width="1600" height="900"></a><figcaption>Source page with the value highlighted</figcaption></figure>
+    <figure><a href="assets/21_guided.jpg"><img src="assets/21_guided.jpg" alt="Guided review with the four decision buttons" loading="lazy" width="1600" height="900"></a><figcaption>Guided review: the engineer decides</figcaption></figure>
+    <figure><a href="assets/14_validation.jpg"><img src="assets/14_validation.jpg" alt="Technical validation rows with value, limit, status and page" loading="lazy" width="1600" height="900"></a><figcaption>Technical validation</figcaption></figure>
+    <figure><a href="assets/15_crossdoc.jpg"><img src="assets/15_crossdoc.jpg" alt="Cross-document comparison table with page links on both sides" loading="lazy" width="1600" height="900"></a><figcaption>Cross-document comparison</figcaption></figure>
+    <figure><a href="assets/18_boq.jpg"><img src="assets/18_boq.jpg" alt="BOQ arithmetic audit with recomputed totals" loading="lazy" width="1600" height="900"></a><figcaption>BOQ arithmetic audit</figcaption></figure>
+    <figure><a href="assets/22_compare.jpg"><img src="assets/22_compare.jpg" alt="Comparison of the revised package with the earlier one: fixed, still open and new findings" loading="lazy" width="1600" height="900"></a><figcaption>Revised package: fixed, open, new</figcaption></figure>
+    <figure><a href="assets/20_gis.jpg"><img src="assets/20_gis.jpg" alt="GIS page marking the alignment as unavailable and structures as unlocated" loading="lazy" width="1600" height="900"></a><figcaption>GIS: unavailable data is marked, not invented</figcaption></figure>
+    <figure><a href="assets/26_observations.jpg"><img src="assets/26_observations.jpg" alt="Observation register listing findings and their review status" loading="lazy" width="1600" height="900"></a><figcaption>Observation register</figcaption></figure>
+    <figure><a href="assets/29_trust.jpg"><img src="assets/29_trust.jpg" alt="Trust page declining to show an accuracy figure with too few decisions" loading="lazy" width="1600" height="900"></a><figcaption>Trust: no accuracy claimed without decisions</figcaption></figure>
+    <figure><a href="assets/35_dark_reviewer.jpg"><img src="assets/35_dark_reviewer.jpg" alt="The application in dark theme, signed in as a reviewer" loading="lazy" width="1600" height="900"></a><figcaption>Dark theme, reviewer role</figcaption></figure>
   </div>
 </div></section>
 
-<section class="blk" id="tech"><div class="wrap split">
-  <div>
-    <div class="km">km 0+500 · Technology</div>
-    <h2>Small, offline and easy to run</h2>
-    <ul class="plain">
-      <li><b>Python + FastAPI</b> back end, plain JavaScript front end, <b>SQLite</b> database. No database server and no cloud account.</li>
-      <li><b>PyMuPDF</b> for PDF text and page images, <b>openpyxl</b> for workbooks, optional <b>RapidOCR</b> for scanned pages.</li>
-      <li>Listens on 127.0.0.1 only; documents never leave the PC. Roles for administrator, engineer and reviewer.</li>
-      <li>125 automated tests; fresh install 16/16; backup and restore 11/11; 0 known vulnerabilities in runtime packages (pip-audit).</li>
-      <li>Limits live in an editable rule book and a versioned reference library, so a new IRC edition is a data change.</li>
-    </ul>
+<section class="blk" id="video"><div class="wrap">
+  <div class="km">km 0+500 · Video</div>
+  <h2>Narrated demonstration</h2>
+  <div class="video">
+    <figure style="margin:0"><img src="assets/video_thumbnail.jpg" alt="Video title card: DPR Drishti narrated demonstration" width="1280" height="720" loading="lazy"></figure>
+    <div>
+      <p>A full demonstration and a short overview walk through installation, sign-in, upload, analysis, every results tab, the engineer's review, reports, administration and server operation.</p>
+      <ul class="plain">
+        <li>Narration is a <b>computer-generated voice</b> (Microsoft neural text-to-speech), not a human recording. No music.</li>
+        <li>English captions are included.</li>
+        <li>The video files are part of the submission package; they are not stored on this site.</li>
+      </ul>
+      <p style="margin-top:10px"><a href="docs/DPR_Drishti_Voiceover_Script.pdf">Voiceover script and shot list</a> (PDF)</p>
+    </div>
   </div>
-  <pre class="arch" aria-label="Architecture diagram">Browser (Edge / Chrome)
-        │  HTTP, 127.0.0.1 only
-FastAPI app ──┬─ auth, roles, projects
-              ├─ documents → classify
-              ├─ analysis engine
-              │    extract · OCR (optional)
-              │    25 rules · cross-check
-              │    BOQ reconciliation
-              ├─ review + audit log
-              └─ reports (Excel, HTML/PDF)
-        │
-SQLite + data folder (uploads, runs, backups)</pre>
+</div></section>
+
+<section class="blk" id="tech"><div class="wrap">
+  <div class="split">
+    <div>
+      <div class="km">km 0+600 · Technology</div>
+      <h2>Small, offline and easy to run</h2>
+      <ul class="plain">
+        <li><b>Python + FastAPI</b> back end, plain JavaScript front end, <b>SQLite</b> database. No database server and no cloud account.</li>
+        <li><b>PyMuPDF</b> for PDF text and page images, <b>openpyxl</b> for workbooks, optional <b>RapidOCR</b> for scanned pages.</li>
+        <li>Listens on 127.0.0.1 only. Administrator, engineer and reviewer roles; scrypt password hashing; HttpOnly session cookie.</li>
+        <li>Limits live in an editable rule book and a versioned reference library, so a new IRC edition is a data change.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Growing beyond one PC</h3>
+      <p>The same service can run on an office server behind HTTPS for a review team. The documentation describes that path, including what would change: TLS through a reverse proxy, firewall and VPN, and PostgreSQL instead of SQLite once many people write at once (not implemented). It has not been deployed to a server yet.</p>
+    </div>
+  </div>
+  <figure class="diagram"><a href="assets/architecture.png"><img src="assets/architecture.png" alt="Architecture diagram: browser, FastAPI server, engine, services, optional add-ons, SQLite database, file store, outputs" width="1920" height="1080" loading="lazy"></a><figcaption>System architecture as built, version 3.2. Select the diagram to open it full size.</figcaption></figure>
+</div></section>
+
+<section class="blk" id="evidence"><div class="wrap">
+  <div class="km">km 0+700 · Testing</div>
+  <h2>What was tested, and how</h2>
+  <p>Results from local test runs on 6 December 2026. Each figure has a report in the documents below.</p>
+  <div class="ev">
+    <div><b>110 passed · 15 skipped</b><span>125 automated tests on a clean install; the 15 skips need the NHAI sample or an OCR engine, which are not published</span></div>
+    <div><b>16 / 16</b><span>fresh-install checks from the public repository</span></div>
+    <div><b>21 / 21</b><span>role and permission checks for administrator, engineer and reviewer</span></div>
+    <div><b>11 / 11</b><span>backup and restore checks on a separate instance</span></div>
+    <div><b>3–33 ms</b><span>median API response; 20 concurrent reads in 0.97 s; about 100 MB memory at idle</span></div>
+    <div><b>0</b><span>known vulnerabilities in runtime packages (pip-audit)</span></div>
+  </div>
 </div></section>
 
 <section class="blk" id="limits"><div class="wrap">
-  <div class="km">km 0+600 · Status &amp; limits</div>
+  <div class="km">km 0+800 · Status &amp; limits</div>
   <h2>What is not done yet</h2>
   <div class="limit">
     <b>Stated plainly, so the results above can be trusted.</b>
     <ul>
       <li>The 9 cited IRC/MoRTH clauses await a highway engineer's confirmation; 16 checks cite no external standard.</li>
+      <li>The design-speed conflict in the illustrative package was not flagged.</li>
       <li>Excel formulas are not re-evaluated; saved values are recomputed.</li>
       <li>No accuracy figure is claimed: fewer than 30 real engineer decisions exist.</li>
-      <li>Tested on one real package. Item-level BOQ matching is tested on synthetic data, because the sample has no item quantity table.</li>
-      <li>Tested in Chromium-based browsers only; Firefox and Safari are untested.</li>
-      <li>Runs locally. It has not been deployed to a server, and the demo video is still to be recorded.</li>
+      <li>Tested in Chromium-based browsers (Edge, Chrome) only; Firefox and Safari are untested.</li>
+      <li>Runs locally. It has not been deployed to a server and no load test was run.</li>
     </ul>
   </div>
 </div></section>
 
-<section class="blk" id="docs"><div class="wrap split">
-  <div>
-    <div class="km">km 0+700 · Documents</div>
-    <h2>Submission documents</h2>
-    <p>These links work when the site is opened from inside the submission folder.</p>
-    <ul class="plain docs">
-      <li><a href="../01_Concept_Note/DPR_Drishti_Concept_Note.pdf">Concept note</a> (PDF, 3 pages)</li>
-      <li><a href="../02_Working_Prototype/JUDGE_GUIDE.md">Judge guide</a> for running the prototype</li>
-      <li><a href="../03_Sample_Discrepancy_Outputs/README.md">Sample discrepancy outputs</a>, real and synthetic kept apart</li>
-      <li><a href="../04_Technical_Documentation/DPR_Drishti_Technical_Documentation.pdf">Technical documentation</a> (PDF, 8 pages)</li>
-      <li><a href="../06_Presentation/DPR_Drishti_Judge_Presentation.pdf">Judge presentation</a> (PDF, 11 slides)</li>
-      <li><a href="../08_Installation_Guide/DPR_Drishti_Installation_and_User_Guide.pdf">Installation and user guide</a> (PDF)</li>
-    </ul>
-  </div>
-  <div>
-    <h3>Run it yourself</h3>
-    <p>Windows 10/11 with Python 3.10 or newer. In <code>05_Source_Code/dpr_drishti</code>, double-click <code>START_DPR_DRISHTI.bat</code>. It installs the libraries on first run and opens <code>http://127.0.0.1:8000</code>, where the first visitor creates the administrator account.</p>
-    <h3>Source code</h3>
-    <p>Included in the submission under <code>05_Source_Code</code>. A public repository has not been published yet.</p>
+<section class="blk" id="docs"><div class="wrap">
+  <div class="km">km 0+900 · Documents</div>
+  <h2>Documents</h2>
+  <p>Public versions. They use the illustrative package only.</p>
+  <div class="tablewrap"><table class="doctable">
+    <thead><tr><th scope="col">Document</th><th scope="col">What it covers</th><th scope="col">File</th></tr></thead>
+    <tbody>
+    <tr><td>Concept note</td><td>Problem, solution, results, method and safeguards</td><td><a href="docs/DPR_Drishti_Concept_Note.pdf">PDF</a></td></tr>
+    <tr><td>Presentation</td><td>The judge deck</td><td><a href="docs/DPR_Drishti_Presentation.pdf">PDF</a></td></tr>
+    <tr><td>Technical documentation</td><td>Architecture, logic, rule catalogue, performance, limits</td><td><a href="docs/DPR_Drishti_Technical_Documentation.pdf">PDF</a></td></tr>
+    <tr><td>Sample discrepancy report</td><td>The application's own report on NH-000X</td><td><a href="docs/DPR_Drishti_Sample_Discrepancy_Report_Illustrative.pdf">PDF</a></td></tr>
+    <tr><td>Installation guide</td><td>Install and first run on Windows</td><td><a href="docs/DPR_Drishti_Installation_Guide.pdf">PDF</a></td></tr>
+    <tr><td>Server operations manual</td><td>Start, check, stop, logs, back up, restore, troubleshooting</td><td><a href="docs/DPR_Drishti_Server_Operations_Manual.pdf">PDF</a></td></tr>
+    <tr><td>User manual</td><td>Every screen, for engineers and reviewers</td><td><a href="docs/DPR_Drishti_User_Manual.pdf">PDF</a></td></tr>
+    <tr><td>Testing report</td><td>Automated tests, install and role checks</td><td><a href="docs/DPR_Drishti_Testing_Report.pdf">PDF</a></td></tr>
+    <tr><td>Security report</td><td>Controls and how each was checked</td><td><a href="docs/DPR_Drishti_Security_Report.pdf">PDF</a></td></tr>
+    <tr><td>Performance report</td><td>Measured timings and memory</td><td><a href="docs/DPR_Drishti_Performance_Report.pdf">PDF</a></td></tr>
+    <tr><td>Backup and restore report</td><td>The restore test and what it compared</td><td><a href="docs/DPR_Drishti_Backup_Restore_Report.pdf">PDF</a></td></tr>
+    <tr><td>Requirement traceability matrix</td><td>Each requirement of the notice and its evidence</td><td><a href="docs/Requirement_Traceability_Matrix.pdf">PDF</a></td></tr>
+    </tbody></table></div>
+  <div class="split" style="margin-top:28px">
+    <div>
+      <h3>Run it yourself</h3>
+      <p>Windows 10/11 with Python 3.10 or newer. In the source folder <code>dpr_drishti</code>, double-click <code>START_DPR_DRISHTI.bat</code>. It installs the libraries on first run and opens <code>http://127.0.0.1:8000</code>, where the first visitor creates the administrator account. The installation guide has the details.</p>
+    </div>
+    <div>
+      <h3>Source code</h3>
+      <p>Public repository: <a href="https://github.com/kumarshubham20/DPR-Drishti">github.com/kumarshubham20/DPR-Drishti</a>. It contains the source, tests, these documents and the generator for the illustrative package.</p>
+    </div>
   </div>
 </div></section>
 </main>
