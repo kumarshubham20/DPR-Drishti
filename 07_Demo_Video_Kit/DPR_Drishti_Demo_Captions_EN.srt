@@ -1,0 +1,207 @@
+1
+00:00:00,000 --> 00:00:08,865
+This is DPR Drishti, an evidence-linked review assistant for NHAI Detailed Project Reports.
+
+2
+00:00:08,965 --> 00:00:16,451
+A DPR package is hundreds of pages across separately prepared documents.
+
+3
+00:00:16,551 --> 00:00:21,968
+Values drift apart between Schedule B, the report,
+
+4
+00:00:22,068 --> 00:00:33,693
+the TCS, the drawings and the estimate, and today a reviewer checks all of it by hand.
+
+5
+00:00:33,793 --> 00:00:39,899
+DPR Drishti checks the package, and the engineer decides.
+
+6
+00:00:40,000 --> 00:00:52,531
+I start an analysis of the real NHAI sample package for NH-753B.
+
+7
+00:00:52,631 --> 00:01:05,163
+That is ten documents: 509 PDF pages and a 74-sheet estimate workbook.
+
+8
+00:01:05,263 --> 00:01:18,847
+On this laptop, offline, the whole package is analysed in about eight seconds,
+
+9
+00:01:18,947 --> 00:01:25,163
+or about twenty-two seconds with OCR.
+
+10
+00:01:25,263 --> 00:01:39,900
+The summary shows 27 findings: 2 critical, 17 major, 5 minor and 3 advisory.
+
+11
+00:01:40,000 --> 00:02:03,763
+Every finding names the document, the page, the value, the rule and the suggested action.
+
+12
+00:02:03,863 --> 00:02:27,627
+When I click the page link, the source PDF page opens with the value highlighted.
+
+13
+00:02:27,727 --> 00:02:37,172
+Nothing here is an observation yet.
+
+14
+00:02:37,272 --> 00:02:49,899
+It stays pending until an engineer reviews it.
+
+15
+00:02:50,000 --> 00:03:04,900
+If I try to reject a finding without a reason, the tool refuses.
+
+16
+00:03:05,000 --> 00:03:24,515
+With a reason it is saved, and I can assign it to a colleague on this project.
+
+17
+00:03:24,615 --> 00:03:34,900
+Every decision is logged with the name and time.
+
+18
+00:03:35,000 --> 00:03:45,809
+The cross-document check compares Schedule B,
+
+19
+00:03:45,909 --> 00:04:09,445
+the DPR report, the TCS, the drawings and the estimate, matched by chainage.
+
+20
+00:04:09,545 --> 00:04:34,899
+Each row shows the value on both sides, with a page link for each.
+
+21
+00:04:35,000 --> 00:04:49,616
+Technical validation lists 134 rows: parameter, value, limit, status and source page.
+
+22
+00:04:49,716 --> 00:04:56,975
+The statuses are pass, potential non-compliance,
+
+23
+00:04:57,075 --> 00:05:05,560
+unable to verify, and manual engineering review.
+
+24
+00:05:05,660 --> 00:05:15,371
+Nine rules cite an IRC or MoRTH clause.
+
+25
+00:05:15,471 --> 00:05:31,315
+Each is marked cited but not verified, until a highway engineer confirms it.
+
+26
+00:05:31,415 --> 00:05:39,899
+We label this rather than claim compliance.
+
+27
+00:05:40,000 --> 00:05:49,042
+Next, the DPR report against the estimate workbook.
+
+28
+00:05:49,142 --> 00:05:54,757
+Fourteen of seventeen sub-estimates agree.
+
+29
+00:05:54,857 --> 00:06:13,042
+For the Bus Bay, the report says 78.8 lakh rupees and the workbook says 90.1 lakh,
+
+30
+00:06:13,142 --> 00:06:18,757
+a difference of 14.3 percent.
+
+31
+00:06:18,857 --> 00:06:29,042
+The report figure equals six bays and eighteen shelters,
+
+32
+00:06:29,142 --> 00:06:37,042
+while the workbook has seven and twenty.
+
+33
+00:06:37,142 --> 00:06:49,614
+A separate script confirmed all three differences from the source cells.
+
+34
+00:06:49,714 --> 00:06:59,899
+These are leads for the engineer, not confirmed causes.
+
+35
+00:07:00,000 --> 00:07:08,337
+Six pages in the package have no text layer.
+
+36
+00:07:08,437 --> 00:07:13,962
+The optional OCR engine reads them.
+
+37
+00:07:14,062 --> 00:07:20,524
+This drawing page is marked low confidence,
+
+38
+00:07:20,625 --> 00:07:30,837
+because symbols such as the diameter sign are misread as zero.
+
+39
+00:07:30,937 --> 00:07:37,399
+OCR text is shown only for verification.
+
+40
+00:07:37,500 --> 00:07:44,899
+It is never used by the automated checks.
+
+41
+00:07:45,000 --> 00:07:58,853
+For resubmissions, change impact compares two versions of a package.
+
+42
+00:07:58,953 --> 00:08:18,388
+Please note: this revised Schedule B is a synthetic test file that I prepared,
+
+43
+00:08:18,488 --> 00:08:23,969
+not an NHAI document.
+
+44
+00:08:24,069 --> 00:08:44,899
+The tool finds the changed span, width and chainage, and lists what else they affect.
+
+45
+00:08:45,000 --> 00:08:57,073
+Accuracy is measured only from engineers' decisions.
+
+46
+00:08:57,173 --> 00:09:05,769
+With fewer than thirty decisions,
+
+47
+00:09:05,869 --> 00:09:24,899
+the page says plainly that no accuracy claim can be made.
+
+48
+00:09:25,000 --> 00:09:30,426
+Finally, the Excel observation register and the printable reports.
+
+49
+00:09:30,526 --> 00:09:39,022
+DPR Drishti runs on one PC today and can move to an office server.
+
+50
+00:09:39,122 --> 00:09:48,847
+It has 125 automated tests, and its rule book can be updated for new IRC editions.
+
+51
+00:09:48,947 --> 00:09:58,671
+The next step is expert verification of the rule library and a pilot on past DPRs.
+
+52
+00:09:58,771 --> 00:09:59,899
+Thank you.

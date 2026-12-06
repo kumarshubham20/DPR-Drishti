@@ -1,0 +1,38 @@
+# Runtime data: database, uploads, analysis results, backups (never commit)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# NHAI sample documents and local configuration
+sample_data/
+.env
+*.env
+!config.example.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Repository-level exclusions: submission archives, logs, temporary files
+*.zip
+*.rar
+*.log
+*.tmp
+~$*
+
+# NHAI-derived material withheld from this public repository (see PUBLICATION_NOTE.md)
+03_Sample_Discrepancy_Outputs/Real_NHAI_sample_NH-753B/
+09_Website/assets/

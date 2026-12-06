@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPR Drishti – AI-assisted DPR review for NHAI</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="styles.css?v=50">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#16A078"/><path d="M9 30 L17 10 h6 L31 30" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M20 14v3M20 20v3M20 26v2" stroke="#142C42" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- ================= SIGN IN / FIRST-RUN SETUP ================= -->
+<div id="authView" class="auth" hidden>
+  <div class="auth-art">
+    <div class="row gap"><svg width="40" height="40"><use href="#logo"/></svg><b style="font-size:18px;color:#fff">DPR Drishti</b></div>
+    <div>
+      <h1>AI-assisted review of Detailed Project Reports</h1>
+      <p>Upload a project's DPR package, check it against the documents it must agree with and the reference library, and review every finding with its page evidence.</p>
+      <ul><li>Cross-document consistency, side by side</li><li>Technical validation against referenced clauses</li><li>Officer decides: every finding stays pending until reviewed</li><li>Runs on this computer; only the GIS map background is fetched online</li></ul>
+    </div>
+    <small style="color:#8FA3B8">Prototype for NHAI Innovation Hackathon 8.0. Findings are machine-generated and not official NHAI findings.</small>
+  </div>
+  <div class="auth-form">
+    <form class="auth-card card" id="loginForm" hidden novalidate>
+      <h2>Sign in</h2>
+      <p class="muted small">Use the account your administrator created for you.</p>
+      <div class="fld"><label for="liUser">User name</label><input id="liUser" type="text" autocomplete="username" required maxlength="40"></div>
+      <div class="fld"><label for="liPass">Password</label><input id="liPass" type="password" autocomplete="current-password" required maxlength="128"></div>
+      <div id="liErr" class="alert error" hidden role="alert"></div>
+      <button class="btn primary wide" type="submit" id="liBtn">Sign in</button>
+    </form>
+    <form class="auth-card card" id="setupForm" hidden novalidate>
+      <h2>Create the administrator account</h2>
+      <p class="muted small">First start: this account manages users, projects and the reference library. It is stored only on this computer.</p>
+      <div class="fld"><label for="suName" class="req">Full name</label><input id="suName" type="text" required maxlength="80" autocomplete="name"></div>
+      <div class="fld"><label for="suDesig">Designation</label><input id="suDesig" type="text" maxlength="80" placeholder="e.g. DGM (Tech), PIU"></div>
+      <div class="fld"><label for="suUser" class="req">User name</label><input id="suUser" type="text" required maxlength="40" autocomplete="username"><div class="hint">3–40 letters, numbers or . _ - @</div></div>
+      <div class="fld"><label for="suPass" class="req">Password</label><input id="suPass" type="password" required maxlength="128" autocomplete="new-password"><div class="hint">At least 8 characters, with letters and numbers</div></div>
+      <div class="fld"><label for="suPass2" class="req">Confirm password</label><input id="suPass2" type="password" required maxlength="128" autocomplete="new-password"></div>
+      <div id="suErr" class="alert error" hidden role="alert"></div>
+      <button class="btn primary wide" type="submit" id="suBtn">Create account and continue</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APPLICATION SHELL ================= -->
+<div id="shell" class="shell" hidden>
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a class="side-brand" href="#/dashboard"><svg><use href="#logo"/></svg><span><b>DPR Drishti</b><small>DPR review for NHAI</small></span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">v2.0 · runs locally</div>
+  </aside>
+  <div class="content">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="icon-btn sm menu-toggle" id="menuBtn" aria-label="Open menu">☰</button>
+        <button class="icon-btn sm" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse sidebar">⇤</button>
+        <label class="sr" for="projSel">Current project</label>
+        <select id="projSel" class="proj-select" aria-label="Current project"></select>
+        <div class="gsearch" id="gsearch" role="search">
+          <span aria-hidden="true">🔎</span>
+          <input id="gsInput" type="search" placeholder="Search projects, documents, findings, references" aria-label="Global search" autocomplete="off">
+          <div class="gs-panel" id="gsPanel" hidden></div>
+        </div>
+      </div>
+      <div class="tb-right">
+        <button class="icon-btn sm" id="gsMobile" aria-label="Search" hidden>🔎</button>
+        <div class="rel"><button class="icon-btn sm" id="notifBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">🔔<span class="dot-badge" id="notifCount" hidden></span></button>
+          <div class="pop notif" id="notifPop" hidden></div></div>
+        <button class="icon-btn sm" id="themeBtn" aria-label="Switch light / dark theme">◐</button>
+        <div class="rel"><button class="user-chip" id="userBtn" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="userAv"></span><span class="uc-t"><b id="userName"></b><small id="userRole"></small></span></button>
+          <div class="pop" id="userPop" hidden>
+            <a href="#/settings">⚙️ Profile and settings</a>
+            <a href="#/help">❓ Help and demo steps</a>
+            <button class="pi" id="logoutBtn">↩ Sign out</button>
+          </div></div>
+      </div>
+    </header>
+    <main id="app">
+      <section id="view-page" class="view"></section>
+  <!-- ================= PROGRESS ================= -->
+  <section id="view-progress" class="view" hidden>
+    <div class="card progress-card">
+      <div class="scanner" aria-hidden="true"><div class="page-ic">📄</div><div class="beam"></div></div>
+      <h2 id="progTitle">Checking your DPR…</h2>
+      <p id="progMsg" class="muted">Starting</p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progRole"><div id="progBar"></div></div>
+      <div class="pipeline" id="pipeline">
+        <div data-at="5"><span>📖</span>Reading every page</div>
+        <div data-at="65"><span>🧩</span>Finding tables, structures &amp; numbers</div>
+        <div data-at="80"><span>⚖️</span>Comparing documents &amp; IRC rules</div>
+        <div data-at="95"><span>📝</span>Writing findings with page references</div>
+      </div>
+      <div id="progError" class="alert error" hidden></div>
+      <a class="btn ghost" id="progBack" href="#/projects" hidden>← Back to project</a>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section id="view-compare" class="view" hidden>
+    <div class="results-head">
+      <div class="rh-left">
+        <a class="btn ghost small" id="cmpBack" href="#/projects">← Back to project</a>
+        <h1>⇄ Revision check</h1>
+        <div class="muted small" id="cmpSub"></div>
+      </div>
+      <div class="row gap wrap"><a class="btn secondary" id="cmpXlsx" href="#">⬇ Excel – revision register</a></div>
+    </div>
+    <div id="cmpLoading" class="card center muted" hidden><div class="skeleton"></div><div class="skeleton"></div>Comparing the two versions…</div>
+    <div id="cmpFail" class="alert error" hidden></div>
+    <div id="cmpBody" hidden>
+      <div class="cmp-summary">
+        <div class="card cmp-score">
+          <div class="cmp-vs">
+            <div><div class="ring" id="cmpRingA" style="--p:0"><span>0</span></div><small>A · earlier</small></div>
+            <div class="cmp-delta" id="cmpDelta"></div>
+            <div><div class="ring" id="cmpRingB" style="--p:0"><span>0</span></div><small>B · revised</small></div>
+          </div>
+          <div class="muted small center">DPR readiness score</div>
+        </div>
+        <div class="cmp-tiles" id="cmpTiles"></div>
+      </div>
+      <div class="card">
+        <div class="row between wrap gap"><h2 id="cmpListTitle">All findings</h2><div class="row gap wrap" id="cmpFilters" role="group" aria-label="Filter"></div></div>
+        <div id="cmpItems" class="cmp-items"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>🔢 Numbers that changed</h2><div id="cmpValues"></div></div>
+        <div class="card"><h2>📄 Documents</h2><div id="cmpDocs"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="view-results" class="view" hidden>
+    <div class="results-head">
+      <div class="rh-left">
+        <a class="btn ghost small" id="backHome" href="#/projects">← Back to project</a>
+        <h1 id="resTitle"></h1>
+        <div class="muted small" id="resSub"></div>
+      </div>
+      <div class="row gap wrap">
+        <div class="dropdown">
+          <button class="btn secondary" id="dlBtn" aria-haspopup="true" aria-expanded="false">⬇ Download ▾</button>
+          <div class="menu" id="dlMenu" hidden>
+            <a id="xlsxAll" href="#">📊 Excel – all findings</a>
+            <a id="xlsxAcc" href="#">✅ Excel – accepted only</a>
+            <div id="repLinks"></div>
+            <a id="letterBtn" href="#" target="_blank" rel="noopener">✉️ Letter to consultant (accepted findings)</a>
+          </div>
+        </div>
+        <button class="btn primary" id="guideBtn">▶ Start guided review</button>
+      </div>
+    </div>
+
+    <!-- summary -->
+    <div class="summary">
+      <div class="card score-card">
+        <div class="ring big" id="scoreRing" style="--p:0"><span id="scoreNum">0</span></div>
+        <div>
+          <div class="muted small">DPR readiness (indicative)</div>
+          <div class="score-label" id="scoreLabel"></div>
+          <div class="muted small">Based on open findings. It goes up as findings are rejected or fixed.</div>
+        </div>
+      </div>
+      <div class="card plain-card">
+        <div class="muted small">In simple words</div>
+        <p id="plainSummary" class="plain"></p>
+        <div class="review-progress">
+          <div class="row between small"><span id="revText">0 of 0 reviewed</span><span id="revPct">0%</span></div>
+          <div class="bar thin"><div id="revBar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sev-row" id="sevRow"></div>
+    <h3 class="section-h">Browse by topic <span class="muted small">(click a card to filter)</span></h3>
+    <div class="cats" id="cats"></div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="obs">📋 Findings</button>
+      <button role="tab" class="tab" data-tab="guide">▶ Guided review</button>
+      <button role="tab" class="tab" data-tab="val">📏 Technical validation</button>
+      <button role="tab" class="tab" data-tab="xdoc">⇆ Cross-document</button>
+      <button role="tab" class="tab" data-tab="dwg">📐 Drawings</button>
+      <button role="tab" class="tab" data-tab="boq">💰 BOQ audit</button>
+      <button role="tab" class="tab" data-tab="gis">🌐 GIS</button>
+      <button role="tab" class="tab" data-tab="search">🔎 Search the DPR</button>
+      <button role="tab" class="tab" data-tab="map">🗺️ Road map</button>
+      <button role="tab" class="tab" data-tab="docs">📁 Documents</button>
+      <button role="tab" class="tab" data-tab="data">🧮 Extracted data</button>
+      <button role="tab" class="tab" data-tab="rules">📘 Rule library</button>
+      <button role="tab" class="tab" data-tab="help">❓ Help</button>
+    </div>
+
+    <!-- findings -->
+    <div class="tabpane" id="tab-obs">
+      <div id="obsHow"></div>
+      <div class="toolbar">
+        <div class="search-wrap"><span>🔎</span><input id="search" type="search" placeholder="Search: chainage (136+310), word (culvert), document…" aria-label="Search findings"></div>
+        <select id="statusFilter" aria-label="Filter by review status">
+          <option value="">All statuses</option><option value="Pending officer review">⏳ Not reviewed yet</option><option value="Accepted">✅ Accepted</option><option value="Modified">✎ Modified</option><option value="Rejected">✕ Rejected</option><option value="Uncertain">? Uncertain</option>
+        </select>
+        <select id="groupBy" aria-label="Group findings by">
+          <option value="sev">Group: by importance</option><option value="cat">Group: by topic</option><option value="doc">Group: by document</option><option value="ch">Sort: by chainage</option>
+        </select>
+        <button class="btn ghost small" id="clearFilters" hidden>✕ Clear filters</button>
+      </div>
+      <div class="active-filter" id="activeFilter" hidden></div>
+      <div class="split">
+        <div id="obsList" class="obs-list" aria-live="polite"></div>
+        <aside id="obsDetail" class="obs-detail card">
+          <div class="empty-state"><div class="big-ic">👈</div><b>Pick a finding from the list</b><span>You will see what is wrong, why it matters, the exact page and what to do.</span></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- guided -->
+    <div class="tabpane" id="tab-val" hidden><div id="valBox"></div></div>
+    <div class="tabpane" id="tab-xdoc" hidden><div id="xdocBox"></div></div>
+    <div class="tabpane" id="tab-guide" hidden>
+      <div id="guideBox"></div>
+    </div>
+
+    <!-- map -->
+    <div class="tabpane" id="tab-map" hidden>
+      <div class="card">
+        <h3>🗺️ The road from start to end – where are the problems?</h3>
+        <p class="muted small">The coloured strip is the road, coloured by cross-section type. Triangles are structures. Round pins are findings: click one to open it. Scroll sideways to see the full length.</p>
+        <div id="mapWrap" class="map-wrap"></div>
+        <div id="mapLegend" class="legend"></div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-dwg" hidden><div id="dwgBox"></div></div>
+    <div class="tabpane" id="tab-boq" hidden><div id="boqBox"></div></div>
+    <div class="tabpane" id="tab-gis" hidden><div id="gisBox"></div></div>
+
+    <div class="tabpane" id="tab-docs" hidden><div class="card" id="docsBox"></div></div>
+
+    <div class="tabpane" id="tab-data" hidden>
+      <div class="card">
+        <p class="muted small">This is what DPR Drishti read from the documents. Use it to cross-check quickly.</p>
+        <div class="row gap wrap" id="dataSwitch"></div>
+        <div class="search-wrap mt"><span>🔎</span><input id="dataSearch" type="search" placeholder="Filter rows…" aria-label="Filter rows"></div>
+        <div class="table-scroll"><table class="table" id="dataTable"></table></div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-search" hidden>
+      <div class="card">
+        <h3>🔎 Search every page of every document</h3>
+        <p class="muted small">Type a chainage, a structure or any word. You get every page where it appears, with its chapter. Click a result to open the page with the word highlighted.</p>
+        <div class="search-wrap"><span>🔎</span><input id="dprSearch" type="search" placeholder="e.g. 136+310, box culvert, MSA, design speed" aria-label="Search the whole DPR"></div>
+        <div class="row gap wrap mt" id="searchChips"></div>
+        <div id="searchInfo" class="muted small mt" aria-live="polite"></div>
+        <div id="searchResults" class="hits"></div>
+      </div>
+    </div>
+    <div class="tabpane" id="tab-rules" hidden><div class="card" id="rulesBox"></div></div>
+    <div class="tabpane" id="tab-help" hidden><div class="card" id="helpBox"></div></div>
+  </section>
+<!-- page viewer / compare -->
+<div id="viewer" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><b id="vTitle"></b><div class="muted small" id="vSub"></div></div>
+      <div class="row gap wrap">
+        <span class="pgnav" id="pgNav" hidden><button class="btn ghost small" id="pgPrev" aria-label="Previous page">‹ Page</button><b id="pgNum"></b><button class="btn ghost small" id="pgNext" aria-label="Next page">Page ›</button></span>
+        <button class="btn ghost small" id="zoomOut" aria-label="Zoom out">−</button>
+        <button class="btn ghost small" id="zoomIn" aria-label="Zoom in">+</button>
+        <button class="icon-btn" id="vClose" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="vBody"></div>
+  </div>
+</div>
+
+<!-- help overlay -->
+<div id="helpModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><b id="helpTitle">How to use DPR Drishti</b><button class="icon-btn" id="helpClose" aria-label="Close">✕</button></div>
+    <div class="modal-body light" id="helpModalBody"></div>
+  </div>
+</div>
+    </main>
+  </div>
+</div>
+
+<!-- generic dialog (forms, confirmations) -->
+<div id="dlg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><b id="dlgTitle"></b><button class="icon-btn" id="dlgClose" aria-label="Close">✕</button></div>
+    <div class="modal-body light" id="dlgBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<script src="core.js?v=50"></script>
+<script src="review.js?v=50"></script>
+<script src="gismap.js?v=50"></script>
+<script src="intel.js?v=50"></script>
+<script src="refs.js?v=50"></script>
+<script src="pages.js?v=50"></script>
+</body>
+</html>

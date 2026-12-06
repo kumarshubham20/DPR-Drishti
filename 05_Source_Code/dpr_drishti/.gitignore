@@ -1,0 +1,27 @@
+# Runtime data: database, uploads, analysis results, backups (never commit)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# NHAI sample documents and local configuration
+sample_data/
+.env
+*.env
+!config.example.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

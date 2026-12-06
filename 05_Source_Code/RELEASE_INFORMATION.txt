@@ -1,0 +1,24 @@
+DPR Drishti - release information
+=================================
+
+Product:        DPR Drishti
+Version:        3.2 (backend/core/config.py VERSION = "3.2"; frontend assets v50)
+Release date:   6 December 2026
+Purpose:        NHAI Innovation Hackathon 8.0 submission (solo entry)
+
+Source tree:    dpr_drishti/ - 64 files, no data, no NHAI documents, no secrets
+Manifest:       SOURCE_MANIFEST_SHA256.txt (SHA-256 of every file)
+Manifest hash:  73e0ad4986d3495cf73c053af906e943d334f44349d4ec83e6d377f25eef3ef8
+                (SHA-256 of the manifest file; identifies this exact source tree)
+
+Git:            No Git repository exists yet, so there is no commit hash.
+                Nothing has been committed, pushed or published.
+                A .gitignore is included (excludes data/, databases, .env, sample_data/, virtual environments, caches).
+Public URL:     None. The repository has not been published.
+Licence:        Not chosen yet - all rights reserved; shared for evaluation in the hackathon only.
+
+Tested with:    Windows 11 Pro, Python 3.11.9, Microsoft Edge (Chromium)
+                pytest: 110 passed, 15 skipped (without the NHAI sample and the optional OCR engine)
+                fresh install in a new virtual environment from requirements-lock.txt: passed
+Dependencies:   requirements-lock.txt (runtime, pinned); requirements-ocr.txt (optional RapidOCR)
+                pip-audit, 6 December 2026: no known vulnerabilities in runtime or OCR packages

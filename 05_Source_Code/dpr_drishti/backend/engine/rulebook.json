@@ -1,0 +1,49 @@
+{
+  "_note": "Editable rule library. Each rule cites the code clause relied upon. Values must be confirmed by NHAI domain experts before production use; the reviewing officer can update this file as IRC/MoRTH/NHAI references evolve, without changing code.",
+  "underpass_clearance": {
+    "VUP":  {"min_vertical_m": 5.5, "min_horizontal_m": 20.0, "ref": "IRC:SP:84-2019, Cl. 2.10.2 (reproduced in Schedule B, Cl. 2.6.2)"},
+    "LVUP": {"min_vertical_m": 4.0, "min_horizontal_m": 12.0, "ref": "IRC:SP:84-2019, Cl. 2.10.2 (reproduced in Schedule B, Cl. 2.6.2)"},
+    "SVUP": {"min_vertical_m": 4.0, "min_horizontal_m": 7.0,  "ref": "IRC:SP:84-2019, Cl. 2.10.2 (reproduced in Schedule B, Cl. 2.6.2)"},
+    "PUP":  {"min_vertical_m": 3.0, "min_horizontal_m": 7.0,  "ref": "IRC:SP:84-2019, Cl. 2.10.2 – Pedestrian/Cattle underpass (verify against latest MoRTH circular)"}
+  },
+  "service_road_width_m": {"min": 5.5, "max": 10.0, "ref": "IRC:SP:84-2019, Cl. 2.15 – Service/slip road carriageway width (5.5 m / 7.0 m with shyness; up to 10.0 m where existing road is utilised)"},
+  "design_speed_kmph": {"plain_rolling_ruling": 100, "plain_rolling_min": 80, "ref": "IRC:SP:84-2019, Table 2.1 – Design speed, plain & rolling terrain"},
+  "tcs_continuity": {"tolerance_m": 1, "ref": "Schedule B, Cl. 2.10 / IRC:SP:84-2019 Cl. 2.17 – TCS shall be specified for the full project length"},
+  "chainage_match_tolerance_m": {"same": 0, "minor": 20, "match_window": 60},
+  "tcs_drawings": {"carriageway_mm": 7000, "allowed_camber_pct": [2.0, 2.5, 3.0], "ref": "IRC:SP:84-2019, Cl. 2.17 (Typical cross-sections) and Cl. 2.9 (cross-fall): 4-lane = 2 x 7.0 m carriageway; Schedule B Cl. 2.10 – every TCS listed must be shown on a TCS drawing"},
+  "approach_tcs_prefixes": ["TCS-8", "TCS-9", "TCS-13"],
+  "dpr_chapters": [
+    ["Introduction", "introduction"],
+    ["Project overview / key features", "project overview|key features"],
+    ["Socio-economic profile", "socio.?economic"],
+    ["Traffic surveys & forecast", "traffic"],
+    ["Pavement & corridor surveys", "pavement condition|corridor survey"],
+    ["Improvement proposals / alignment", "improvement proposal|proposed alignment"],
+    ["Pavement design", "pavement design|pavement composition"],
+    ["Design of structures", "structures"],
+    ["Intersections / grade separators", "intersection|grade separat"],
+    ["Environmental assessment", "environment"],
+    ["Social impact / land acquisition", "land acquisition|social"],
+    ["Utilities", "utilit"],
+    ["Cost estimates", "cost estimate"],
+    ["Material investigation", "material"],
+    ["Economic analysis", "economic analysis"],
+    ["Road safety", "road safety|safety audit"],
+    ["Hydrology / drainage", "hydrolog|drainage"],
+    ["Geotechnical investigation", "geotechnical|soil investigation|subgrade soil"],
+    ["Conclusions & recommendations", "conclusion"]
+  ],
+  "required_documents": [
+    ["DPR_MAIN", "DPR Main Report", "Critical"],
+    ["SCHEDULE_A", "Schedule A – Site of the Project", "Major"],
+    ["SCHEDULE_B", "Schedule B – Development of the Project Highway", "Critical"],
+    ["SCHEDULE_C", "Schedule C – Project Facilities", "Major"],
+    ["SCHEDULE_D", "Schedule D – Specifications & Standards", "Major"],
+    ["TCS_SCHEDULE", "TCS Schedule", "Major"],
+    ["TCS_DRAWINGS", "Typical Cross Section drawings", "Major"],
+    ["COST_ESTIMATE", "Cost estimate / BOQ workbook", "Critical"],
+    ["PAVEMENT_REPORT", "Pavement Design Report", "Major"],
+    ["TRAFFIC_REPORT", "Traffic Survey Report", "Major"],
+    ["PLAN_PROFILE", "Plan & Profile drawings", "Advisory"]
+  ]
+}

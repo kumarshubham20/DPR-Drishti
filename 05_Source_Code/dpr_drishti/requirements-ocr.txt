@@ -1,0 +1,13 @@
+# OPTIONAL: OCR for pages without a text layer (scanned or image-only pages).
+# Not needed to run DPR Drishti. Without it, such pages are listed for manual entry.
+# Downloads about 100 MB (ONNX Runtime, OpenCV and the RapidOCR models) from PyPI.
+# Verified with DPR Drishti 3.2 on 6 Dec 2026 (pip-audit: no known vulnerabilities in these packages).
+# Install:  python -m pip install -r requirements-ocr.txt   (a virtual environment is recommended)
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0
+shapely==2.2.0
+pyclipper==1.4.0
+PyYAML==6.0.4

@@ -1,0 +1,28 @@
+TITLE (max 100 characters)
+DPR Drishti – evidence-linked DPR review | NHAI Innovation Hackathon 8.0 demo
+
+DESCRIPTION
+DPR Drishti reviews a full NHAI Detailed Project Report package and links every finding to the page or
+workbook cell it came from. An engineer accepts, modifies or rejects each finding; nothing is final
+until a person decides.
+
+This 10-minute demo runs the local prototype on the NHAI sample package for NH-753B (10 documents,
+509 PDF pages, a 74-sheet estimate):
+0:00 The problem
+0:40 Analysing the whole package (about 8 seconds, offline)
+1:40 Findings with source evidence
+2:50 The engineer's decision and audit trail
+3:35 Cross-document consistency
+4:35 Technical validation and clause status
+5:40 DPR vs BOQ cost reconciliation
+7:00 OCR of image-only pages, with its limits
+7:45 Change impact (synthetic test revision)
+8:45 Accuracy and trust
+9:25 Reports and next steps
+
+Limits stated in the video: 9 cited IRC/MoRTH clauses are not yet confirmed by a highway engineer;
+Excel formulas are not re-evaluated; no accuracy figure is claimed; the change-impact revision is a
+synthetic test file.
+
+VISIBILITY: Unlisted (or Private with access for the judges). The NHAI sample documents appear on screen
+and must not be published publicly.
